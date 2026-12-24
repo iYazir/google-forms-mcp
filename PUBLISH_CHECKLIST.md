@@ -77,17 +77,12 @@ Upload to YouTube as **Unlisted**. Use English on screen, and forms with made-up
   ```json
   "remotes": [{ "type": "streamable-http", "url": "https://<YOUR-SERVER>/mcp" }]
   ```
-- [ ] Install [`mcp-publisher`](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/quickstart.mdx), then run:
-  ```sh
-  mcp-publisher login github
-  mcp-publisher validate
-  mcp-publisher publish
-  ```
+- [x] Published version 1.2.0 on 24 December 2026. For the next version, publish to npm first, then run the **Publish to MCP Registry** workflow in GitHub Actions. It needs no secret or sign-in.
 
 ### Google Antigravity Marketplace
 
 - [x] Add `.antigravity-plugin/plugin.json` and `mcp_config.json`, following Google's [plugin guide](https://antigravity.google/docs/build-plugins).
-- [ ] Run `agy plugin validate .` with the Antigravity command line, and fix any error.
+- [x] Run `agy plugin validate --strict .` with the Antigravity command line. It passed on 24 December 2026.
 - [ ] Submit the Marketplace partner intake form linked at the end of that guide.
 
 ### Gemini CLI extension gallery
