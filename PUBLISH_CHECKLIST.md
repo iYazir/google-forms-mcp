@@ -4,19 +4,19 @@ Work through the sections in order. Marketplace rules change, so follow the link
 
 ## 1. GitHub, website and npm
 
-- [ ] Push to `https://github.com/iYazir/google-forms-mcp` (public). Check that `.env`, `client_secret*.json` and `sessions.enc*` are not included.
+- [x] Push to `https://github.com/iYazir/google-forms-mcp` (public). Check that `.env`, `client_secret*.json` and `sessions.enc*` are not included.
 - [ ] In **Settings > Pages**, publish from `main`, folder `/docs`. This gives the pages Google needs:
   - Home: `https://iyazir.github.io/google-forms-mcp/`
   - Privacy: `https://iyazir.github.io/google-forms-mcp/PRIVACY.html`
   - Terms: `https://iyazir.github.io/google-forms-mcp/TERMS.html`
-- [ ] Run `npm login`, then `npm publish --access public`. Lint, build and tests run first.
+- [x] Run `npm login`, then `npm publish --access public`. Lint, build and tests run first. Version 1.2.0 was published on 24 December 2026. For the next one, raise the version first. npm asks for two-factor approval in the browser each time, and shows a `0.0.0-stage` placeholder while it processes a new package.
 
 ## 2. Host the remote server
 
 - [ ] Deploy to Cloudflare for free (see the README), or the `Dockerfile` to another host with a fixed HTTPS address.
 - [ ] Set `PUBLIC_BASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `TOKEN_ENCRYPTION_KEY`. Outside Cloudflare, use Firestore, or sign-ins are lost on every restart.
 - [ ] In Google Cloud, add `<PUBLIC_BASE_URL>/oauth/callback` as an authorised redirect URI, and remove temporary tunnel addresses.
-- [ ] Check that `/health` returns 200 and that `/mcp` returns 401 without sign-in.
+- [x] Check that `/health` returns 200 and that `/mcp` returns 401 without sign-in.
 
 ## 3. Google OAuth verification
 
@@ -72,7 +72,7 @@ Upload to YouTube as **Unlisted**. Use English on screen, and forms with made-up
 
 ### Official MCP Registry
 
-- [ ] Publish to npm first. The registry checks `mcpName` in the published package.
+- [x] Publish to npm first. The registry checks `mcpName` in the published package.
 - [ ] Optional, once hosted: add the remote address to `server.json`, after `packages`:
   ```json
   "remotes": [{ "type": "streamable-http", "url": "https://<YOUR-SERVER>/mcp" }]
