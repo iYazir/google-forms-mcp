@@ -11,6 +11,7 @@ import {
 } from "./auth.js";
 import { registerLogoRoutes } from "./logo.js";
 import { buildGoogleFormsMcpServer } from "./mcpServer.js";
+import { TimerFreeStore } from "./rateLimitStore.js";
 import { InMemoryShortLinkStore, LinkShortener, ShortLinkStore, ShortenerProvider, isGoogleFormUrl } from "./shortLinks.js";
 import { SitePages, registerSitePages } from "./sitePages.js";
 import { SERVER_NAME, SERVER_VERSION } from "./version.js";
@@ -63,6 +64,7 @@ export function createApp(config: AppConfig) {
   app.use(
     "/oauth",
     rateLimit({
+      store: new TimerFreeStore(),
       windowMs: 60_000,
       limit: config.oauthRequestsPerMinute ?? 60,
       standardHeaders: true,
@@ -88,7 +90,7 @@ export function createApp(config: AppConfig) {
 
   app.get(
     "/f/:slug",
-    rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: true, legacyHeaders: false }),
+    rateLimit({ store: new TimerFreeStore(), windowMs: 60_000, limit: 300, standardHeaders: true, legacyHeaders: false }),
     asyncRoute(async (req, res) => {
       const link = await shortLinks.get(String(req.params.slug));
       // Checked again here, so that even altered stored data cannot redirect elsewhere.
