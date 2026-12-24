@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import type { AddressInfo } from "node:net";
 import { after, afterEach, before, beforeEach, describe, it } from "node:test";
 import { createApp } from "../app.js";
-import { GOOGLE_FORMS_SCOPES, isAllowedRedirectUri, verifyPkceS256 } from "../auth.js";
+import { GOOGLE_FORMS_SCOPES, GOOGLE_SCOPES, isAllowedRedirectUri, verifyPkceS256 } from "../auth.js";
 import { TokenCipher } from "../crypto.js";
 import { FirestoreTokenStore } from "../firestoreTokenStore.js";
 import { fakeFirestore } from "./fakeFirestore.js";
@@ -25,7 +25,7 @@ const tokenReply = (extra: object = {}) =>
     access_token: "google-access",
     refresh_token: "google-refresh",
     expires_in: 3600,
-    scope: GOOGLE_FORMS_SCOPES.join(" "),
+    scope: GOOGLE_SCOPES.join(" "),
     ...extra,
   });
 
@@ -150,7 +150,7 @@ describe("metadata and health", () => {
       const doc = (await (await get(`/.well-known/oauth-protected-resource${suffix}`)).json()) as any;
       assert.equal(doc.resource, `${base}/mcp`);
       assert.deepEqual(doc.authorization_servers, [base]);
-      assert.deepEqual(doc.scopes_supported, GOOGLE_FORMS_SCOPES);
+      assert.deepEqual(doc.scopes_supported, GOOGLE_SCOPES);
     }
     const doc = (await (await get("/.well-known/oauth-authorization-server")).json()) as any;
     assert.equal(doc.issuer, base);
@@ -283,12 +283,13 @@ describe("sign-in", () => {
     assert.equal((await get(`/oauth/callback?code=g&state=${state}`)).status, 400);
   });
 
-  it("asks Google for the two Forms scopes and nothing else", async () => {
+  it("asks Google for the Forms scopes, drive.file and nothing else", async () => {
     const allowed = [
       "https://www.googleapis.com/auth/forms.body",
       "https://www.googleapis.com/auth/forms.responses.readonly",
+      "https://www.googleapis.com/auth/drive.file",
     ];
-    assert.deepEqual(GOOGLE_FORMS_SCOPES, allowed);
+    assert.deepEqual(GOOGLE_SCOPES, allowed);
 
     const toGoogle = locationOf((await approve(await newClient())).res);
     assert.equal(toGoogle.host, "accounts.google.com");
@@ -313,9 +314,14 @@ describe("sign-in", () => {
     const res = await get(`/oauth/callback?error=access_denied&state=${denied.state}`, { cookie: denied.cookie });
     assert.equal(locationOf(res).searchParams.get("error"), "access_denied");
 
-    const drive = "https://www.googleapis.com/auth/drive";
-    google = () => tokenReply({ scope: [...GOOGLE_FORMS_SCOPES, drive].join(" ") });
-    assert.equal((await getCode(clientId)).searchParams.get("error"), "access_denied");
+    for (const broad of ["drive", "drive.readonly", "drive.metadata"]) {
+      const scope = [...GOOGLE_SCOPES, `https://www.googleapis.com/auth/${broad}`].join(" ");
+      google = () => tokenReply({ scope });
+      assert.equal((await getCode(clientId)).searchParams.get("error"), "access_denied");
+    }
+    // People may refuse the Drive permission and still use everything else.
+    google = () => tokenReply({ scope: GOOGLE_FORMS_SCOPES.join(" ") });
+    assert.ok((await getCode(clientId)).searchParams.get("code"));
     google = () => tokenReply({ scope: GOOGLE_FORMS_SCOPES[0] });
     assert.equal((await getCode(clientId)).searchParams.get("error"), "access_denied");
     google = () => {
@@ -511,12 +517,18 @@ describe("/mcp", () => {
     const { access_token } = await signIn(await newClient());
     const { tools } = await rpcResult(await rpc("tools/list", {}, access_token));
     assert.deepEqual(tools.map((t: any) => t.name).sort(), [
+      "copy_google_form",
       "create_form_from_template",
       "create_google_form",
+      "delete_google_form",
+      "edit_form_items",
       "export_responses_csv",
       "get_google_form",
+      "get_share_links",
       "list_form_responses",
+      "list_my_forms",
       "set_form_publish_settings",
+      "share_google_form",
       "shorten_form_link",
       "summarize_responses",
       "update_google_form",

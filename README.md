@@ -16,14 +16,22 @@ This is an independent project, not affiliated with or endorsed by Google.
 | `create_form_from_template` | Creates a ready-made form in English or Arabic: `beta_testers`, `event_rsvp`, `feedback_survey` or `intake_form` |
 | `get_google_form` | Reads a form's questions, settings and links |
 | `set_form_publish_settings` | Publishes or unpublishes a form, or opens and closes it to responses |
-| `update_google_form` | Adds questions, changes settings, or applies raw Forms API `batchUpdate` requests |
+| `update_google_form` | Changes the title, description and settings, or adds questions anywhere in the form |
+| `edit_form_items` | Changes, moves or deletes questions and other items that are already in the form |
+| `list_my_forms` | Lists the forms made with this app, including those in the trash |
+| `copy_google_form` | Copies a form made with this app |
+| `delete_google_form` | Moves a form to the Google Drive trash, or restores it |
+| `share_google_form` | Adds or removes co-editors, and chooses who can answer |
+| `get_share_links` | Gives WhatsApp, Telegram, email and embed links, with answers filled in if you like |
 | `list_form_responses` | Lists individual responses by question title, one page at a time |
 | `summarize_responses` | Gives counts, percentages, averages and written answers for each question |
 | `shorten_form_link` | Makes a short link to an existing form, with an optional ending of your choice |
 | `verify_form_link` | Checks a form link as a signed-out visitor: opens, title, and whether it accepts responses |
 | `export_responses_csv` | Exports up to 50,000 responses as CSV that opens correctly in Excel, including Arabic |
 
-**Question types:** short text, paragraph, multiple choice, checkbox, dropdown, scale, date and time.
+**Question types:** short text, paragraph, multiple choice, checkbox, dropdown, scale, star rating, date, time, duration, and multiple-choice or checkbox grids. Choices can have pictures, an "Other" option, random order, and can lead to different sections.
+
+**Other items:** sections, text, pictures and YouTube videos. Pictures need a public `https` address.
 
 **Settings:** quiz mode with points, correct answers and feedback, and email collection.
 
@@ -42,8 +50,22 @@ Google's Forms API cannot set these:
 - answer validation (`email`, `url`, `number_range`, `min_length`, `max_length`, `regex`)
 - the confirmation message
 - the limit of one response per person
+- the progress bar, random question order, editing after submitting, the "submit another response" link, the results summary and the message on a closed form
+- sending responses to a Google Sheet
 
 You can still ask for them. The result then includes an `ownerStep` with a short [Google Apps Script](https://script.google.com/create) for the form's owner to run once. **The settings are not active until then.** To collect valid email addresses without a script, use `emailCollection: "responder_input"`.
+
+### What only Google's own editor can do
+
+Google offers no way for apps to do these, so use the form's `editUrl`:
+
+- change the theme, colours, fonts or header picture
+- add a file upload question
+- delete individual responses
+
+**Prepare it once, then reuse it.** Style a form made with this app, or add an upload question to it, in Google's editor. Then ask for a copy: the copy keeps both. If it has an upload question, open the copy once and choose **Restore**, because Google does not copy the upload folder.
+
+Listing, copying, deleting and sharing work only for forms made with this app. Forms you made elsewhere can still be read and edited by their ID.
 
 ## Examples
 
@@ -86,11 +108,11 @@ gemini mcp add --transport http google-forms https://<YOUR-SERVER>/mcp
 }
 ```
 
-The token needs the `forms.body` and `forms.responses.readonly` scopes. Google access tokens last about an hour, so use the remote server for everyday work.
+The token needs the `forms.body` and `forms.responses.readonly` scopes. Add `drive.file` to list, copy, delete and share forms. Google access tokens last about an hour, so use the remote server for everyday work.
 
 ## Run your own server
 
-1. In Google Cloud, enable the Google Forms API and create an OAuth client of type **Web application**.
+1. In Google Cloud, enable the Google Forms API and the Google Drive API, and create an OAuth client of type **Web application**.
 2. Add `<PUBLIC_BASE_URL>/oauth/callback` as an authorised redirect URI.
 3. Copy `.env.example` to `.env` and fill it in.
 4. Run `npm ci`, `npm run build`, then `node --env-file=.env dist/index.js`.
@@ -120,7 +142,8 @@ With Firestore, add a TTL policy on `expiresAt` in the `oauth_records` collectio
 
 ## Security
 
-- Only two Google permissions are requested, both limited to Google Forms. A test fails if any other Google scope is added.
+- Three narrow Google permissions are requested: edit forms, read responses, and `drive.file`, which reaches only the files made with this app. The last one is optional when signing in. Broader Google Drive permissions are rejected, and a test fails if any other Google scope is added.
+- Deleting a form only moves it to the trash, where it can be restored for 30 days.
 - Every OAuth client must be registered, use PKCE (S256), and match its redirect URI exactly.
 - People approve each app on a consent page before going to Google, and sign-in is tied to their browser.
 - AI apps receive this server's own tokens, never Google's. Refresh tokens are replaced on every use, except for Gemini, where Google asks servers to keep them.

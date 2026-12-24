@@ -1,13 +1,36 @@
 import type { ValidationInput } from "./questions.js";
 
+/** Settings that only Apps Script can change, and the FormApp method for each. */
+const SCRIPT_SETTINGS = {
+  confirmationMessage: "setConfirmationMessage",
+  limitOneResponse: "setLimitOneResponsePerUser",
+  progressBar: "setProgressBar",
+  shuffleQuestions: "setShuffleQuestions",
+  allowResponseEdits: "setAllowResponseEdits",
+  showRespondAgain: "setShowLinkToRespondAgain",
+  showResultsSummary: "setPublishingSummary",
+  closedMessage: "setCustomClosedFormMessage",
+} as const;
+
 /**
  * Google's Forms API cannot set answer validation, the confirmation message or the
  * one-response limit. Google Apps Script can, so for these the server returns a
  * script that the form's owner runs once. It never needs extra permissions here.
  */
-export interface OwnerSettings {
+export interface OwnerOptions {
   confirmationMessage?: string;
   limitOneResponse?: boolean;
+  progressBar?: boolean;
+  shuffleQuestions?: boolean;
+  allowResponseEdits?: boolean;
+  showRespondAgain?: boolean;
+  showResultsSummary?: boolean;
+  closedMessage?: string;
+  /** Send every response to a new Google Sheet as well. */
+  linkSpreadsheet?: boolean;
+}
+
+export interface OwnerSettings extends OwnerOptions {
   validations?: QuestionValidation[];
 }
 
@@ -79,8 +102,12 @@ export function buildValidationRule({ title, paragraph, validation: v }: Questio
 const SCRIPT_BODY = `
 function applyFormSettings() {
   const form = FormApp.openById(SETTINGS.formId);
-  if (SETTINGS.confirmationMessage !== undefined) form.setConfirmationMessage(SETTINGS.confirmationMessage);
-  if (SETTINGS.limitOneResponse !== undefined) form.setLimitOneResponsePerUser(SETTINGS.limitOneResponse);
+  SETTINGS.calls.forEach(function (call) { form[call.method](call.value); });
+  if (SETTINGS.linkSpreadsheet) {
+    const sheet = SpreadsheetApp.create(form.getTitle() + ' (Responses)');
+    form.setDestination(FormApp.DestinationType.SPREADSHEET, sheet.getId());
+    console.log('Responses go to: ' + sheet.getUrl());
+  }
   const items = form.getItems();
   SETTINGS.rules.forEach(function (rule) {
     const type = rule.paragraph ? FormApp.ItemType.PARAGRAPH_TEXT : FormApp.ItemType.TEXT;
@@ -100,17 +127,20 @@ function applyFormSettings() {
 /** Returns undefined when nothing needs the script. Throws on an invalid rule. */
 export function buildOwnerStep(formId: string, input: OwnerSettings): OwnerStep | undefined {
   const validations = input.validations ?? [];
+  const chosen = (Object.keys(SCRIPT_SETTINGS) as Array<keyof typeof SCRIPT_SETTINGS>).filter(
+    (name) => input[name] !== undefined
+  );
   const settings = [
-    ...(input.confirmationMessage !== undefined ? ["confirmationMessage"] : []),
-    ...(input.limitOneResponse !== undefined ? ["limitOneResponse"] : []),
+    ...chosen,
+    ...(input.linkSpreadsheet ? ["linkSpreadsheet"] : []),
     ...validations.map((v) => `validation: ${v.title}`),
   ];
   if (settings.length === 0) return undefined;
 
   const data = {
     formId,
-    confirmationMessage: input.confirmationMessage,
-    limitOneResponse: input.limitOneResponse,
+    calls: chosen.map((name) => ({ method: SCRIPT_SETTINGS[name], value: input[name] })),
+    linkSpreadsheet: input.linkSpreadsheet ?? false,
     rules: validations.map((v) => ({
       index: v.index,
       title: v.title,

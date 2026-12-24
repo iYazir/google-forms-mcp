@@ -6,12 +6,13 @@ This policy covers the hosted google-forms-mcp service. If you run your own copy
 
 ## What the service accesses
 
-With your permission, the service uses two Google permissions:
+With your permission, the service uses three Google permissions:
 
 - `forms.body`: see, create, edit, publish and delete your Google Forms.
 - `forms.responses.readonly`: read the responses to your Google Forms.
+- `drive.file`: list, copy, rename, share and move to the trash the forms made with this service. You can refuse this one and still use the rest.
 
-It never asks for Google Drive, Gmail or other permissions. It uses these two only to carry out the requests you make through the AI app you connected. Form content and responses pass through the service to that app. Apart from the short links described below, the service does not store them. What the app does with them is covered by that app's own privacy policy.
+It cannot see any other files in your Google Drive, and never asks for Gmail or other permissions. It uses these three only to carry out the requests you make through the AI app you connected. Form content and responses pass through the service to that app. Apart from the short links described below, the service does not store them. If you share a form, the email addresses you give are sent to Google, which adds those people and, if you ask, emails them. The service does not store the addresses. What the app does with them is covered by that app's own privacy policy.
 
 ## What the service stores
 
@@ -24,7 +25,7 @@ Expired records stop working immediately and are then deleted by an automatic da
 
 ## Sharing
 
-Data is not sold, used for advertising, or used to train AI models. It is shared only with Google, which provides the Forms API, with the AI app you connected, and with the hosting provider that runs the service. If the operator turns on an outside link shortener (is.gd or TinyURL), new forms' public links are also sent to it.
+Data is not sold, used for advertising, or used to train AI models. It is shared only with Google, which provides the Forms and Drive APIs, with the AI app you connected, and with the hosting provider that runs the service. If the operator turns on an outside link shortener (is.gd or TinyURL), new forms' public links are also sent to it.
 
 ## Google API Services: Limited Use
 

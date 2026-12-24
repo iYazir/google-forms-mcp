@@ -1,5 +1,12 @@
-import { OwnerStep, QuestionValidation, buildOwnerStep } from "./ownerScript.js";
-import { QuestionInput, ValidationInput, buildQuestionItem, isGraded } from "./questions.js";
+import { OwnerOptions, OwnerStep, QuestionValidation, buildOwnerStep } from "./ownerScript.js";
+import {
+  QuestionInput,
+  Section,
+  ValidationInput,
+  buildItemRequests,
+  buildQuestionItem,
+  isGraded,
+} from "./questions.js";
 
 export { buildQuestionItem };
 export type { QuestionInput };
@@ -20,12 +27,10 @@ export const EMAIL_COLLECTION = {
   responder_input: "RESPONDER_INPUT",
 } as const;
 
-export interface FormSettingsInput {
+/** The settings in OwnerOptions need the owner's script; see ownerScript.ts. */
+export interface FormSettingsInput extends OwnerOptions {
   isQuiz?: boolean;
   emailCollection?: keyof typeof EMAIL_COLLECTION;
-  /** These two need the owner's script; see ownerScript.ts. */
-  confirmationMessage?: string;
-  limitOneResponse?: boolean;
 }
 
 export interface CreatedFormResult {
@@ -42,9 +47,10 @@ export interface CreatedFormResult {
 export class GoogleApiError extends Error {
   constructor(
     readonly status: number,
-    detail: string
+    detail: string,
+    api = "Google Forms"
   ) {
-    super(`Google Forms API error (${status}): ${detail}`);
+    super(`${api} API error (${status}): ${detail}`);
     this.name = "GoogleApiError";
   }
 }
@@ -127,7 +133,7 @@ export async function createGoogleForm(
   input: CreateFormInput
 ): Promise<CreatedFormResult> {
   // Validate every question first, so bad input does not leave an empty form behind.
-  const items = input.questions.map(buildQuestionItem);
+  const itemRequests = buildItemRequests(input.questions);
   const isQuiz = resolveQuiz(input.isQuiz, input.questions) || undefined;
   const owner = { ...input, validations: questionValidations(input.questions) };
   buildOwnerStep("", owner);
@@ -160,9 +166,7 @@ export async function createGoogleForm(
 
   requests.push(...settingsRequests(isQuiz, input));
 
-  items.forEach((item, index) => {
-    requests.push({ createItem: { item, location: { index } } });
-  });
+  requests.push(...itemRequests);
 
   let responderUri =
     created.responderUri ?? `https://docs.google.com/forms/d/${formId}/viewform`;
@@ -285,12 +289,18 @@ export async function updateGoogleForm(
 export interface EditFormInput extends FormSettingsInput {
   /** Raw batchUpdate requests, applied first. */
   requests?: Record<string, unknown>[];
+  title?: string;
+  description?: string;
   addQuestions?: QuestionInput[];
+  /** Where the new questions go. 1 is the first place. Default: the end. */
+  position?: number;
   validations?: Array<{ questionTitle: string; validation: ValidationInput }>;
 }
 
 interface FormItem {
+  itemId?: string;
   title?: string;
+  pageBreakItem?: object;
   questionItem?: { question?: { textQuestion?: { paragraph?: boolean } } };
 }
 
@@ -298,7 +308,6 @@ interface FormItem {
 export async function editGoogleForm(accessToken: string, formId: string, input: EditFormInput) {
   const raw = input.requests ?? [];
   const added = input.addQuestions ?? [];
-  const newItems = added.map(buildQuestionItem);
   const isQuiz = resolveQuiz(input.isQuiz, added);
 
   let items: FormItem[] = [];
@@ -311,6 +320,14 @@ export async function editGoogleForm(accessToken: string, formId: string, input:
     raw.filter((r) => "createItem" in r).length -
     raw.filter((r) => "deleteItem" in r).length;
 
+  const start = input.position === undefined ? end : input.position - 1;
+  if (input.position !== undefined && (start < 0 || start > end)) throw new Error(`position must be from 1 to ${end + 1}.`);
+  const newItems = buildItemRequests(
+    added,
+    start,
+    items.filter((item) => item.pageBreakItem) as Section[]
+  );
+
   const existing = (input.validations ?? []).map(({ questionTitle, validation }) => {
     const index = items.findIndex(
       (item) => item.title === questionTitle && item.questionItem?.question?.textQuestion
@@ -322,15 +339,21 @@ export async function editGoogleForm(accessToken: string, formId: string, input:
     return { index, title: questionTitle, paragraph, validation };
   });
   const ownerStep = buildOwnerStep(formId, {
-    confirmationMessage: input.confirmationMessage,
-    limitOneResponse: input.limitOneResponse,
-    validations: [...existing, ...questionValidations(added, end)],
+    ...input,
+    validations: [...existing, ...questionValidations(added, start)],
   });
 
+  const info = {
+    ...(input.title === undefined ? {} : { title: input.title }),
+    ...(input.description === undefined ? {} : { description: input.description }),
+  };
   const requests = [
     ...raw,
+    ...(Object.keys(info).length > 0
+      ? [{ updateFormInfo: { info, updateMask: Object.keys(info).join(",") } }]
+      : []),
     ...settingsRequests(isQuiz, input),
-    ...newItems.map((item, i) => ({ createItem: { item, location: { index: end + i } } })),
+    ...newItems,
   ];
   if (requests.length === 0 && !ownerStep) {
     throw new Error("Nothing to change. Give requests, addQuestions, validations or a setting.");

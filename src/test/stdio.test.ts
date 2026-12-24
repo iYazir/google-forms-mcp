@@ -17,7 +17,7 @@ it("serves tools over stdio with nothing else on stdout", async () => {
       stderr: "ignore",
     })
   );
-  assert.equal((await client.listTools()).tools.length, 10);
+  assert.equal((await client.listTools()).tools.length, 16);
   assert.match(client.getServerVersion()!.icons![0]!.src, /^data:image\/svg\+xml;base64,/);
   await client.close();
 });

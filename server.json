@@ -3,7 +3,7 @@
   "name": "io.github.iYazir/google-forms-mcp",
   "title": "Forms MCP",
   "description": "Create, publish and edit Google Forms, and summarize or export responses, in English and Arabic.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/iYazir/google-forms-mcp/main/assets/logo.png",
@@ -28,14 +28,14 @@
     {
       "registryType": "npm",
       "identifier": "google-forms-mcp-server",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "GOOGLE_ACCESS_TOKEN",
-          "description": "Google OAuth 2.0 access token with the forms.body and forms.responses.readonly scopes. Lasts about an hour",
+          "description": "Google OAuth 2.0 access token with the forms.body and forms.responses.readonly scopes, plus drive.file to list, copy, delete and share forms. Lasts about an hour",
           "isRequired": true,
           "isSecret": true
         },
@@ -74,7 +74,31 @@
         },
         {
           "name": "update_google_form",
-          "description": "Add questions, change settings or edit items"
+          "description": "Change the title or settings, or add questions"
+        },
+        {
+          "name": "edit_form_items",
+          "description": "Change, move or delete existing items"
+        },
+        {
+          "name": "list_my_forms",
+          "description": "List the forms made with this app"
+        },
+        {
+          "name": "copy_google_form",
+          "description": "Copy a form"
+        },
+        {
+          "name": "delete_google_form",
+          "description": "Move a form to the trash, or restore it"
+        },
+        {
+          "name": "share_google_form",
+          "description": "Choose who can edit or answer a form"
+        },
+        {
+          "name": "get_share_links",
+          "description": "WhatsApp, Telegram, email, embed and prefilled links"
         },
         {
           "name": "list_form_responses",

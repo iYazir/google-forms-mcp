@@ -20,22 +20,26 @@ Work through the sections in order. Marketplace rules change, so follow the link
 
 ## 3. Google OAuth verification
 
-Both scopes are treated here as **sensitive**, not restricted. Google's [verification page](https://support.google.com/cloud/answer/13464321) applies the security assessment (CASA) to restricted scopes only. In the console's **Data Access** page, confirm that both appear under "sensitive" before submitting.
+The two Forms scopes are treated here as **sensitive**, and `drive.file` as **non-sensitive**. None is restricted. Google's [verification page](https://support.google.com/cloud/answer/13464321) applies the security assessment (CASA) to restricted scopes only. In the console's **Data Access** page, confirm that nothing appears under "restricted" before submitting. Never add `drive` or `drive.readonly`: they are restricted.
 
 - [ ] **Branding:** app name `Forms MCP`, logo `assets/logo-120.png`, support email, and the home, privacy and terms links from step 1. Do not use "Google" in the app name.
 - [ ] **Domain:** verify the home page's domain in [Search Console](https://search.google.com/search-console) with the same Google account. Google asks for a domain you own. Whether it accepts a `github.io` address is unconfirmed; if it does not, you need your own domain.
-- [ ] **Data Access:** add only the two scopes below, with these justifications.
+- [ ] **Data Access:** add only the three scopes below, with these justifications.
 - [ ] **Audience:** publish the app to production, then submit it in the **Verification Center**. Google says the review can take up to 10 days.
 
 ### Scope justifications
 
 `https://www.googleapis.com/auth/forms.body`
 
-> Forms MCP lets users create and edit Google Forms by describing them to an AI app. This scope is needed to create a form, add and change its questions and settings, publish it, and read its structure so that responses can be shown under the right questions. forms.body.readonly is not enough because it cannot create, edit or publish forms. We do not request any Google Drive scope.
+> Forms MCP lets users create and edit Google Forms by describing them to an AI app. This scope is needed to create a form, add and change its questions and settings, publish it, and read its structure so that responses can be shown under the right questions. forms.body.readonly is not enough because it cannot create, edit or publish forms.
 
 `https://www.googleapis.com/auth/forms.responses.readonly`
 
 > Users ask the app to list, summarise or export the responses to their own forms. This scope is needed to read those responses. It is read-only and is the narrowest scope that gives access to responses. Responses are returned to the user's connected AI app and are not stored by our server.
+
+`https://www.googleapis.com/auth/drive.file`
+
+> Users ask the app to list, copy, share and delete the forms they made with it. The Forms API has no methods for this, so the Drive API is needed. drive.file is the narrowest scope that works: it reaches only files made with our app. Deleting moves a form to the trash and never erases it.
 
 ### 60-second demo video
 
@@ -43,10 +47,11 @@ Upload to YouTube as **Unlisted**. Use English on screen, and forms with made-up
 
 - [ ] 0:00 Show the home page and say what the app does.
 - [ ] 0:08 Connect the server in an AI app and show our "Allow access to Google Forms?" page.
-- [ ] 0:16 Show Google's consent screen with the app name and both permissions. The address bar must show the **OAuth client ID**.
+- [ ] 0:16 Show Google's consent screen with the app name and all three permissions. The address bar must show the **OAuth client ID**.
 - [ ] 0:28 `forms.body`: ask for a form, then open the published form.
 - [ ] 0:42 `forms.responses.readonly`: ask for a summary of its responses.
-- [ ] 0:54 Show how to remove access at `myaccount.google.com/connections`.
+- [ ] 0:50 `drive.file`: copy the form, then move the copy to the trash.
+- [ ] 0:56 Show how to remove access at `myaccount.google.com/connections`.
 
 ## 4. Free directories
 

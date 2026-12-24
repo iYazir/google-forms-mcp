@@ -3,14 +3,20 @@ import type { Express, NextFunction, Request, Response } from "express";
 import { randomToken, safeEqual, sha256Hex } from "./crypto.js";
 import type { AuthRequest, TokenStore } from "./tokenStore.js";
 
-/**
- * The only Google permissions this server uses. Do not add Drive scopes: broad ones
- * are "restricted", and would need a paid security assessment. A test enforces this.
- */
+/** Without these two the server cannot work, so signing in needs both. */
 export const GOOGLE_FORMS_SCOPES = [
   "https://www.googleapis.com/auth/forms.body",
   "https://www.googleapis.com/auth/forms.responses.readonly",
 ];
+
+/** Limited to files made with this app. Used to list, delete, copy and share forms. */
+export const DRIVE_FILE_SCOPE = "https://www.googleapis.com/auth/drive.file";
+
+/**
+ * The only Google permissions this server asks for. Never add a broader Drive scope:
+ * those are "restricted" and need a paid security assessment. A test enforces this.
+ */
+export const GOOGLE_SCOPES = [...GOOGLE_FORMS_SCOPES, DRIVE_FILE_SCOPE];
 
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 const MINUTE = 60_000;
@@ -119,7 +125,7 @@ button{background:#5b3a9e;color:#fff;border:0;cursor:pointer}a.deny{color:#1f1f1
 <h1>Allow access to Google Forms?</h1>
 <p>An app calling itself <strong>${escapeHtml(clientName)}</strong> wants to use your Google Forms through google-forms-mcp. This name is not verified.</p>
 <p>It will be able to:</p>
-<ul><li>See, create, edit, publish and delete all your Google Forms</li><li>Read all responses to your Google Forms</li></ul>
+<ul><li>See, create, edit, publish and delete all your Google Forms</li><li>Read all responses to your Google Forms</li><li>List, copy, share and move to trash the forms made with this app, and no other Google Drive files</li></ul>
 <p>Access will be sent to:<br><code>${escapeHtml(request.redirectUri)}</code></p>
 <p>Continue only if you just started connecting this app yourself.</p>
 <form method="post" action="/oauth/consent">
@@ -223,7 +229,7 @@ export function registerOAuthRoutes(app: Express, config: OAuthConfig) {
       token_type: "Bearer",
       expires_in: Math.floor((expiresAt - now) / 1000),
       ...(refreshToken ? { refresh_token: refreshToken } : {}),
-      scope: GOOGLE_FORMS_SCOPES.join(" "),
+      scope: GOOGLE_SCOPES.join(" "),
     });
   }
 
@@ -234,7 +240,7 @@ export function registerOAuthRoutes(app: Express, config: OAuthConfig) {
       res.json({
         resource,
         authorization_servers: [publicBaseUrl],
-        scopes_supported: GOOGLE_FORMS_SCOPES,
+        scopes_supported: GOOGLE_SCOPES,
         bearer_methods_supported: ["header"],
       });
     }
@@ -251,7 +257,7 @@ export function registerOAuthRoutes(app: Express, config: OAuthConfig) {
       grant_types_supported: ["authorization_code", "refresh_token"],
       code_challenge_methods_supported: ["S256"],
       token_endpoint_auth_methods_supported: ["none"],
-      scopes_supported: GOOGLE_FORMS_SCOPES,
+      scopes_supported: GOOGLE_SCOPES,
     });
   });
 
@@ -386,7 +392,7 @@ export function registerOAuthRoutes(app: Express, config: OAuthConfig) {
         client_id: config.googleClientId,
         redirect_uri: callbackUrl,
         response_type: "code",
-        scope: GOOGLE_FORMS_SCOPES.join(" "),
+        scope: GOOGLE_SCOPES.join(" "),
         access_type: "offline",
         prompt: "consent",
         state: googleState,
@@ -432,8 +438,8 @@ export function registerOAuthRoutes(app: Express, config: OAuthConfig) {
         fail("access_denied", "Both Google Forms permissions are required.");
         return;
       }
-      if (granted.some((scope) => scope.includes("/auth/drive"))) {
-        fail("access_denied", "This server does not accept Google Drive permissions.");
+      if (granted.some((scope) => scope.includes("/auth/drive") && scope !== DRIVE_FILE_SCOPE)) {
+        fail("access_denied", "This server does not accept broad Google Drive permissions.");
         return;
       }
 
