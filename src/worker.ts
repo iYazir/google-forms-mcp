@@ -1,6 +1,9 @@
 import type { AddressInfo } from "node:net";
 import { handleAsNodeRequest } from "cloudflare:node";
 import { DurableObject } from "cloudflare:workers";
+import home from "../docs/index.md";
+import privacy from "../docs/PRIVACY.md";
+import terms from "../docs/TERMS.md";
 import { createApp } from "./app.js";
 import { TokenCipher } from "./crypto.js";
 import { SqlShortLinkStore, SqlTokenStore } from "./sqlStores.js";
@@ -12,6 +15,9 @@ interface Env {
   GOOGLE_CLIENT_SECRET?: string;
   TOKEN_ENCRYPTION_KEY?: string;
   GOOGLE_CONNECTED_APPS_FILE?: string;
+  /** "true" shows docs/ as the home, privacy and terms pages. */
+  SITE_PAGES?: string;
+  GOOGLE_SITE_VERIFICATION?: string;
 }
 
 /**
@@ -35,6 +41,10 @@ export class FormsServer extends DurableObject<Env> {
       tokenStore: new SqlTokenStore(sql, new TokenCipher(env.TOKEN_ENCRYPTION_KEY?.trim())),
       shortLinkStore: new SqlShortLinkStore(sql),
       connectedAppsFile: env.GOOGLE_CONNECTED_APPS_FILE,
+      sitePages:
+        env.SITE_PAGES === "true"
+          ? { home, privacy, terms, siteVerification: env.GOOGLE_SITE_VERIFICATION }
+          : undefined,
       logSink: (line) => console.log(line),
       trustedProxies: 1,
     }).listen(0);

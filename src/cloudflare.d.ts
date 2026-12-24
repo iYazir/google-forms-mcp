@@ -7,6 +7,10 @@ declare module "*.svg" {
   const data: ArrayBuffer;
   export default data;
 }
+declare module "*.md" {
+  const text: string;
+  export default text;
+}
 declare module "cloudflare:node" {
   export function handleAsNodeRequest(port: number, request: Request): Promise<Response>;
 }

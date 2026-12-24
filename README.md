@@ -146,6 +146,8 @@ This gives the server a permanent address on Cloudflare's free plan, with sign-i
 | `FIRESTORE_ENABLED` | `true` to share sign-ins between instances. Otherwise they live in memory |
 | `TOKEN_STORE_FILE` | For local use: an encrypted file that keeps sign-ins across restarts |
 | `TOKEN_ENCRYPTION_KEY` | 64 hex characters. Required with Firestore, `TOKEN_STORE_FILE` or Cloudflare |
+| `SITE_PAGES` | Cloudflare only. `true` shows `docs/` as the home, `/privacy` and `/terms` pages. They describe the public service, so edit them first if you run your own |
+| `GOOGLE_SITE_VERIFICATION` | Cloudflare only. Search Console token for the home page |
 | `GOOGLE_CONNECTED_APPS_FILE` | Contents to serve at `/.well-known/google-connected-apps`, to verify the address with Google |
 
 With Firestore, add a TTL policy on `expiresAt` in the `oauth_records` collection so that expired records are deleted.

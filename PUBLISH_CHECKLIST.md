@@ -23,7 +23,7 @@ Work through the sections in order. Marketplace rules change, so follow the link
 The two Forms scopes are treated here as **sensitive**, and `drive.file` as **non-sensitive**. None is restricted. Google's [verification page](https://support.google.com/cloud/answer/13464321) applies the security assessment (CASA) to restricted scopes only. In the console's **Data Access** page, confirm that nothing appears under "restricted" before submitting. Never add `drive` or `drive.readonly`: they are restricted.
 
 - [ ] **Branding:** app name `Forms MCP`, logo `assets/logo-120.png`, support email, and the home, privacy and terms links from step 1. Do not use "Google" in the app name.
-- [ ] **Domain:** verify the home page's domain in [Search Console](https://search.google.com/search-console) with the same Google account. Google asks for a domain you own. Whether it accepts a `github.io` address is unconfirmed; if it does not, you need your own domain.
+- [ ] **Domain:** verify the home page's domain in [Search Console](https://search.google.com/search-console) with the same Google account. Google asks for a domain you own. The hosted server shows the same pages at `/`, `/privacy` and `/terms`, and `GOOGLE_SITE_VERIFICATION` adds the token. Whether Google accepts a `workers.dev` or `github.io` address is unconfirmed; if it does not, you need your own domain.
 - [ ] **Data Access:** add only the three scopes below, with these justifications.
 - [ ] **Audience:** publish the app to production, then submit it in the **Verification Center**. Google says the review can take up to 10 days.
 

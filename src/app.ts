@@ -12,6 +12,7 @@ import {
 import { registerLogoRoutes } from "./logo.js";
 import { buildGoogleFormsMcpServer } from "./mcpServer.js";
 import { InMemoryShortLinkStore, LinkShortener, ShortLinkStore, ShortenerProvider, isGoogleFormUrl } from "./shortLinks.js";
+import { SitePages, registerSitePages } from "./sitePages.js";
 import { SERVER_NAME, SERVER_VERSION } from "./version.js";
 
 export interface AppConfig extends OAuthConfig {
@@ -23,6 +24,8 @@ export interface AppConfig extends OAuthConfig {
   shortenerProvider?: ShortenerProvider;
   /** Contents of the file Google asks for to prove who runs this address. */
   connectedAppsFile?: string;
+  /** Home, privacy and terms pages. Left out unless the operator runs a public service. */
+  sitePages?: SitePages;
 }
 
 export function createApp(config: AppConfig) {
@@ -71,6 +74,7 @@ export function createApp(config: AppConfig) {
   );
   registerOAuthRoutes(app, config);
   registerLogoRoutes(app);
+  if (config.sitePages) registerSitePages(app, config.sitePages);
 
   app.get("/health", (_req, res) => {
     res.json({ status: "ok", server: SERVER_NAME, version: SERVER_VERSION });

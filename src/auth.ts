@@ -95,7 +95,7 @@ export function asyncRoute(
 
 const text = (value: unknown): string => (typeof value === "string" ? value : "");
 
-function escapeHtml(value: string): string {
+export function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
 
