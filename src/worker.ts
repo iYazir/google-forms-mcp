@@ -47,7 +47,16 @@ export class FormsServer extends DurableObject<Env> {
 }
 
 export default {
-  fetch(request: Request, env: Env) {
+  async fetch(request: Request, env: Env) {
+    const url = new URL(request.url);
+    // Cloudflare also answers on plain HTTP, where a token could be read on the way.
+    if (url.protocol === "http:" && env.PUBLIC_BASE_URL?.startsWith("https:")) {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return new Response("Use HTTPS.", { status: 403 });
+      }
+      url.protocol = "https:";
+      return Response.redirect(url.href, 301);
+    }
     const headers = new Headers(request.headers);
     // Replaced, not appended: the caller could have sent any value.
     headers.set("X-Forwarded-For", request.headers.get("CF-Connecting-IP") ?? "127.0.0.1");
