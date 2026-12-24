@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+coverage/
+*.tgz
+client_secret*.json
+sessions.enc*
+
+# Personal launch text, not part of the package
+LENSSCAN_INVITE_READY.txt
+scripts/create-lensscan-form.gs
+
+# Working notes, not part of the package
+CLAUDE_CODE_PROMPT.md
+ROADMAP.md

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.iYazir/google-forms-mcp",
+  "title": "Forms MCP",
+  "description": "Create, publish and edit Google Forms, and summarize or export responses, in English and Arabic.",
+  "version": "1.1.0",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/iYazir/google-forms-mcp/main/assets/logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/iYazir/google-forms-mcp/main/assets/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/iYazir/google-forms-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "google-forms-mcp-server",
+      "version": "1.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "GOOGLE_ACCESS_TOKEN",
+          "description": "Google OAuth 2.0 access token with the forms.body and forms.responses.readonly scopes. Lasts about an hour",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "SHORTENER_PROVIDER",
+          "description": "Set to isgd or tinyurl to get short links in local mode",
+          "isRequired": false,
+          "choices": [
+            "builtin",
+            "isgd",
+            "tinyurl"
+          ]
+        }
+      ]
+    }
+  ],
+  "websiteUrl": "https://github.com/iYazir/google-forms-mcp#readme",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tools": [
+        {
+          "name": "create_google_form",
+          "description": "Create and publish a form with your own questions"
+        },
+        {
+          "name": "create_form_from_template",
+          "description": "Create a ready-made form in English or Arabic"
+        },
+        {
+          "name": "get_google_form",
+          "description": "Read a form"
+        },
+        {
+          "name": "set_form_publish_settings",
+          "description": "Publish, unpublish, open or close a form"
+        },
+        {
+          "name": "update_google_form",
+          "description": "Add questions, change settings or edit items"
+        },
+        {
+          "name": "list_form_responses",
+          "description": "Read individual responses"
+        },
+        {
+          "name": "summarize_responses",
+          "description": "Counts, percentages and written answers"
+        },
+        {
+          "name": "export_responses_csv",
+          "description": "Export responses as Excel-friendly CSV"
+        },
+        {
+          "name": "shorten_form_link",
+          "description": "Make a short link to a form (remote server)"
+        },
+        {
+          "name": "verify_form_link",
+          "description": "Check that a form link opens and accepts responses"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+# Privacy Policy
+
+Last updated: 24 December 2026
+
+This policy covers the hosted google-forms-mcp service. If you run your own copy, you are responsible for its data.
+
+## What the service accesses
+
+With your permission, the service uses two Google permissions:
+
+- `forms.body`: see, create, edit, publish and delete your Google Forms.
+- `forms.responses.readonly`: read the responses to your Google Forms.
+
+It never asks for Google Drive, Gmail or other permissions. It uses these two only to carry out the requests you make through the AI app you connected. Form content and responses pass through the service to that app. Apart from the short links described below, the service does not store them. What the app does with them is covered by that app's own privacy policy.
+
+## What the service stores
+
+- **Google access and refresh tokens**, encrypted with AES-256-GCM. A sign-in expires after 30 days without use.
+- **Connected app registrations**: the app's name and return addresses, for up to one year.
+- **Short links**: the short name, the form's public link, its form ID and the creation time. They are kept until you ask for their removal. Anyone with a short link can open the form it leads to.
+- **Activity logs**: time, tool name, a shortened random identifier, success or failure, and duration. Logs written by the service do not contain tokens, form content, responses or email addresses. The hosting provider also records standard request logs, which include IP addresses.
+
+Expired records stop working immediately and are then deleted by an automatic database process.
+
+## Sharing
+
+Data is not sold, used for advertising, or used to train AI models. It is shared only with Google, which provides the Forms API, with the AI app you connected, and with the hosting provider that runs the service. If the operator turns on an outside link shortener (is.gd or TinyURL), new forms' public links are also sent to it.
+
+## Google API Services: Limited Use
+
+google-forms-mcp's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+
+In practice, for data received from Google APIs, the service:
+
+- uses it only to provide the Google Forms features you ask for;
+- transfers it only to provide those features to you, to keep the service secure, or to comply with the law;
+- never uses or transfers it for advertising, credit decisions, or sale to data brokers;
+- never uses it to develop or train general AI or machine learning models;
+- does not let people read it, unless you agree for specific data, it is needed for security, or the law requires it.
+
+## Your choices
+
+Remove access at any time at <https://myaccount.google.com/connections>. After that, stored tokens no longer work, and they are deleted when they expire. To ask for earlier deletion, or with any question, open an issue on [GitHub Issues](https://github.com/iYazir/google-forms-mcp/issues). Issues are public, so do not include personal data.
+
+## Changes
+
+Changes to this policy are published on this page with a new date.

@@ -1,0 +1,91 @@
+# Publishing checklist
+
+Work through the sections in order. Marketplace rules change, so follow the linked page if it differs. Last checked: 24 December 2026.
+
+## 1. GitHub, website and npm
+
+- [ ] Push to `https://github.com/iYazir/google-forms-mcp` (public). Check that `.env`, `client_secret*.json` and `sessions.enc*` are not included.
+- [ ] In **Settings > Pages**, publish from `main`, folder `/docs`. This gives the pages Google needs:
+  - Home: `https://iyazir.github.io/google-forms-mcp/`
+  - Privacy: `https://iyazir.github.io/google-forms-mcp/PRIVACY.html`
+  - Terms: `https://iyazir.github.io/google-forms-mcp/TERMS.html`
+- [ ] Run `npm login`, then `npm publish --access public`. Lint, build and tests run first.
+
+## 2. Host the remote server
+
+- [ ] Deploy the `Dockerfile` to a host with a fixed HTTPS address.
+- [ ] Set `PUBLIC_BASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `TOKEN_ENCRYPTION_KEY`. Use Firestore, or sign-ins are lost on every restart.
+- [ ] In Google Cloud, add `<PUBLIC_BASE_URL>/oauth/callback` as an authorised redirect URI, and remove temporary tunnel addresses.
+- [ ] Check that `/health` returns 200 and that `/mcp` returns 401 without sign-in.
+
+## 3. Google OAuth verification
+
+Both scopes are treated here as **sensitive**, not restricted. Google's [verification page](https://support.google.com/cloud/answer/13464321) applies the security assessment (CASA) to restricted scopes only. In the console's **Data Access** page, confirm that both appear under "sensitive" before submitting.
+
+- [ ] **Branding:** app name `Forms MCP`, logo `assets/logo-120.png`, support email, and the home, privacy and terms links from step 1. Do not use "Google" in the app name.
+- [ ] **Domain:** verify the home page's domain in [Search Console](https://search.google.com/search-console) with the same Google account. Google asks for a domain you own. Whether it accepts a `github.io` address is unconfirmed; if it does not, you need your own domain.
+- [ ] **Data Access:** add only the two scopes below, with these justifications.
+- [ ] **Audience:** publish the app to production, then submit it in the **Verification Center**. Google says the review can take up to 10 days.
+
+### Scope justifications
+
+`https://www.googleapis.com/auth/forms.body`
+
+> Forms MCP lets users create and edit Google Forms by describing them to an AI app. This scope is needed to create a form, add and change its questions and settings, publish it, and read its structure so that responses can be shown under the right questions. forms.body.readonly is not enough because it cannot create, edit or publish forms. We do not request any Google Drive scope.
+
+`https://www.googleapis.com/auth/forms.responses.readonly`
+
+> Users ask the app to list, summarise or export the responses to their own forms. This scope is needed to read those responses. It is read-only and is the narrowest scope that gives access to responses. Responses are returned to the user's connected AI app and are not stored by our server.
+
+### 60-second demo video
+
+Upload to YouTube as **Unlisted**. Use English on screen, and forms with made-up data only.
+
+- [ ] 0:00 Show the home page and say what the app does.
+- [ ] 0:08 Connect the server in an AI app and show our "Allow access to Google Forms?" page.
+- [ ] 0:16 Show Google's consent screen with the app name and both permissions. The address bar must show the **OAuth client ID**.
+- [ ] 0:28 `forms.body`: ask for a form, then open the published form.
+- [ ] 0:42 `forms.responses.readonly`: ask for a summary of its responses.
+- [ ] 0:54 Show how to remove access at `myaccount.google.com/connections`.
+
+## 4. Free directories
+
+### Official MCP Registry
+
+- [ ] Publish to npm first. The registry checks `mcpName` in the published package.
+- [ ] Optional, once hosted: add the remote address to `server.json`, after `packages`:
+  ```json
+  "remotes": [{ "type": "streamable-http", "url": "https://<YOUR-SERVER>/mcp" }]
+  ```
+- [ ] Install [`mcp-publisher`](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/quickstart.mdx), then run:
+  ```sh
+  mcp-publisher login github
+  mcp-publisher validate
+  mcp-publisher publish
+  ```
+
+### Glama
+
+- [ ] Glama indexes GitHub and the official registry, so the listing may appear by itself. Otherwise, use **Add Server** at <https://glama.ai/mcp/servers>.
+- [ ] Claim the listing from its admin page. `glama.json` already names `iYazir` as maintainer.
+
+### Smithery: no longer accepts servers this way
+
+Smithery joined Arcade. Its accounts, API, command-line tool and hosting [closed on 31 October 2026](https://smithery.ai), and it is now a curated directory. A `smithery.yaml` would have no effect, so this repository does not include one.
+
+## 5. Paid marketplaces
+
+Finish Google verification first. Until then, only test users you add by hand can sign in, so paying customers could not use the server.
+
+### MCPize
+
+- Submit the hosted server in the dashboard (manual review), or deploy it with `npx mcpize init` and `mcpize deploy`.
+- It advertises 80% of revenue for the developer. Payouts need a Stripe account.
+- [ ] Read the [publishing guide](https://mcpize.com/developers/publish-mcp-server), then set prices in the dashboard.
+- [ ] Before launch, check that Google sign-in works through its gateway.
+
+### Apify
+
+- Apify does not list an external address: the server must be packaged as a [Server Actor](https://docs.apify.com/actors/development/programming-interface/server-actors.md), which is extra work and is not included here.
+- Income comes from [pay-per-event pricing](https://docs.apify.com/actors/monetize/server-actors.md), less Apify's share and platform costs. Requests from users on its free plan earn nothing.
+- [ ] Decide after MCPize whether this is worth building.

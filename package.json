@@ -1,0 +1,62 @@
+{
+  "name": "google-forms-mcp-server",
+  "mcpName": "io.github.iYazir/google-forms-mcp",
+  "version": "1.1.0",
+  "description": "Cross-platform Remote & Local MCP server for creating, publishing, and reading Google Forms from Gemini, ChatGPT, Antigravity, Claude, and Cursor.",
+  "type": "module",
+  "main": "dist/mcpServer.js",
+  "bin": {
+    "google-forms-mcp-server": "dist/stdio.js"
+  },
+  "files": [
+    "dist",
+    "!dist/test",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "dev:stdio": "tsx src/stdio.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "node --test dist/test/*.test.js",
+    "prepublishOnly": "npm run lint && npm run build && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iYazir/google-forms-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "google-forms",
+    "gemini",
+    "chatgpt",
+    "antigravity",
+    "google-workspace",
+    "cloud-run"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "^9.4.1",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "eslint": "^10.17.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.77.0"
+  }
+}
