@@ -1,0 +1,13 @@
+{
+  // Free hosting on Cloudflare. See "Host it free on Cloudflare" in the README.
+  "$schema": "https://json.schemastore.org/wrangler.json",
+  "name": "forms-mcp",
+  "main": "dist/worker.js",
+  "compatibility_date": "2026-12-17",
+  "build": { "command": "npm run build" },
+  "durable_objects": { "bindings": [{ "name": "SERVER", "class_name": "FormsServer" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["FormsServer"] }],
+  "rules": [{ "type": "Data", "globs": ["**/*.png", "**/*.svg"], "fallthrough": false }],
+  // Request logs stay off: their addresses would include one-time sign-in codes.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}

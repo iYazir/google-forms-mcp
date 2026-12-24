@@ -16,3 +16,10 @@ scripts/create-lensscan-form.gs
 # Working notes, not part of the package
 CLAUDE_CODE_PROMPT.md
 ROADMAP.md
+
+# Cloudflare
+.wrangler/
+.dev.vars*
+
+# Outreach drafts
+OUTREACH.md

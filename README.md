@@ -126,6 +126,15 @@ docker run -p 8080:8080 --env-file .env google-forms-mcp
 
 In Docker, use `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, because the container cannot see a file on your computer. `GET /health` reports whether the server is up.
 
+### Host it free on Cloudflare
+
+This gives the server a permanent address on Cloudflare's free plan, with sign-ins and short links kept in its built-in database. It needs Node.js 22.19 or later.
+
+1. Run `npm ci`, then `npx wrangler login`.
+2. Run `npx wrangler deploy --var PUBLIC_BASE_URL:https://forms-mcp.<YOUR-SUBDOMAIN>.workers.dev`. Use the same command for later updates.
+3. Run `npx wrangler secret put <NAME>` for `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `TOKEN_ENCRYPTION_KEY`.
+4. Add `https://forms-mcp.<YOUR-SUBDOMAIN>.workers.dev/oauth/callback` as a redirect URI in Google Cloud.
+
 | Variable | Purpose |
 | --- | --- |
 | `PUBLIC_BASE_URL` | Public URL of the service. HTTPS is required when hosted |
@@ -136,7 +145,8 @@ In Docker, use `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, because the contai
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | The same client as separate values, if you do not use the file |
 | `FIRESTORE_ENABLED` | `true` to share sign-ins between instances. Otherwise they live in memory |
 | `TOKEN_STORE_FILE` | For local use: an encrypted file that keeps sign-ins across restarts |
-| `TOKEN_ENCRYPTION_KEY` | 64 hex characters. Required with Firestore or `TOKEN_STORE_FILE` |
+| `TOKEN_ENCRYPTION_KEY` | 64 hex characters. Required with Firestore, `TOKEN_STORE_FILE` or Cloudflare |
+| `GOOGLE_CONNECTED_APPS_FILE` | Contents to serve at `/.well-known/google-connected-apps`, to verify the address with Google |
 
 With Firestore, add a TTL policy on `expiresAt` in the `oauth_records` collection so that expired records are deleted.
 
@@ -147,7 +157,7 @@ With Firestore, add a TTL policy on `expiresAt` in the `oauth_records` collectio
 - Every OAuth client must be registered, use PKCE (S256), and match its redirect URI exactly.
 - People approve each app on a consent page before going to Google, and sign-in is tied to their browser.
 - AI apps receive this server's own tokens, never Google's. Refresh tokens are replaced on every use, except for Gemini, where Google asks servers to keep them.
-- Firestore records are encrypted with AES-256-GCM, and tokens are looked up by hash.
+- Stored sign-ins are encrypted with AES-256-GCM, and tokens are looked up by hash.
 - Audit logs hold no tokens, form content or respondent data.
 - CSV cells that look like spreadsheet formulas are neutralised.
 

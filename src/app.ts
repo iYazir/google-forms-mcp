@@ -21,6 +21,8 @@ export interface AppConfig extends OAuthConfig {
   oauthRequestsPerMinute?: number;
   shortLinkStore?: ShortLinkStore;
   shortenerProvider?: ShortenerProvider;
+  /** Contents of the file Google asks for to prove who runs this address. */
+  connectedAppsFile?: string;
 }
 
 export function createApp(config: AppConfig) {
@@ -73,6 +75,12 @@ export function createApp(config: AppConfig) {
   app.get("/health", (_req, res) => {
     res.json({ status: "ok", server: SERVER_NAME, version: SERVER_VERSION });
   });
+
+  if (config.connectedAppsFile) {
+    app.get("/.well-known/google-connected-apps", (_req, res) => {
+      res.type("application/json").send(config.connectedAppsFile);
+    });
+  }
 
   app.get(
     "/f/:slug",

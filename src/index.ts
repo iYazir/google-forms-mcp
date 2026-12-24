@@ -61,6 +61,7 @@ async function main() {
     googleClientSecret,
     ...(await createStores()),
     shortenerProvider: shortenerProvider(process.env),
+    connectedAppsFile: process.env.GOOGLE_CONNECTED_APPS_FILE?.trim(),
     trustedProxies: Number(process.env.TRUSTED_PROXIES || (hosted ? 1 : 0)),
   });
   // Locally, listen on loopback only.

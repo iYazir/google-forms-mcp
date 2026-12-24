@@ -1,10 +1,5 @@
 import type { Express } from "express";
-import { readFileSync } from "node:fs";
-
-// The assets folder sits next to both src/ and dist/.
-const asset = (name: string) => readFileSync(new URL(`../assets/${name}`, import.meta.url));
-const png = asset("logo.png");
-const svg = asset("logo.svg");
+import { png, svg } from "#logo-files";
 
 const icon = (src: string, mimeType: string, size: string) => ({ src, mimeType, sizes: [size] });
 

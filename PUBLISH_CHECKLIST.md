@@ -13,8 +13,8 @@ Work through the sections in order. Marketplace rules change, so follow the link
 
 ## 2. Host the remote server
 
-- [ ] Deploy the `Dockerfile` to a host with a fixed HTTPS address.
-- [ ] Set `PUBLIC_BASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `TOKEN_ENCRYPTION_KEY`. Use Firestore, or sign-ins are lost on every restart.
+- [ ] Deploy to Cloudflare for free (see the README), or the `Dockerfile` to another host with a fixed HTTPS address.
+- [ ] Set `PUBLIC_BASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `TOKEN_ENCRYPTION_KEY`. Outside Cloudflare, use Firestore, or sign-ins are lost on every restart.
 - [ ] In Google Cloud, add `<PUBLIC_BASE_URL>/oauth/callback` as an authorised redirect URI, and remove temporary tunnel addresses.
 - [ ] Check that `/health` returns 200 and that `/mcp` returns 401 without sign-in.
 

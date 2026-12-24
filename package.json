@@ -8,9 +8,17 @@
   "bin": {
     "google-forms-mcp-server": "dist/stdio.js"
   },
+  "imports": {
+    "#logo-files": {
+      "workerd": "./dist/logoFiles.worker.js",
+      "default": "./dist/logoFiles.js"
+    }
+  },
   "files": [
     "dist",
     "!dist/test",
+    "!dist/worker.js",
+    "!dist/logoFiles.worker.js",
     "assets",
     "README.md",
     "LICENSE"
@@ -58,5 +66,13 @@
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.77.0"
+  },
+  "overrides": {
+    "body-parser@1": {
+      "iconv-lite": "^0.6.3",
+      "raw-body": {
+        "iconv-lite": "^0.6.3"
+      }
+    }
   }
 }
