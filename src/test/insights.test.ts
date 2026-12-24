@@ -70,6 +70,12 @@ describe("gradeQuiz", () => {
     assert.deepEqual([pluto!.needsReview, pluto!.unanswered, pluto!.correct], [1, 1, 1]);
     assert.equal(hardestQuestions![0], "Largest planet?");
   });
+  it("does not call a question hard before its answers are marked", () => {
+    // Omar's answer waits for review; without Mona, nobody's answer has been marked.
+    const { questions, hardestQuestions } = gradeQuiz(quiz, { responses: responses.slice(1) });
+    assert.equal(questions[2]!.needsReview, 1);
+    assert.ok(!hardestQuestions!.includes("Why is Pluto not a planet?"));
+  });
   it("limits the list, and copes with no responses", () => {
     const short = gradeQuiz(quiz, { responses }, { maxPeople: 1 });
     assert.deepEqual([short.people.length, short.morePeopleNotShown, short.totalResponses], [1, 2, 3]);

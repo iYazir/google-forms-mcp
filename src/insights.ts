@@ -146,7 +146,8 @@ export function gradeQuiz(
           failed: people.filter((p) => p.result === "fail").length,
           undecided: people.filter((p) => p.result === "undecided").length,
           hardestQuestions: [...questions]
-            .filter((q) => (q.needsReview ?? 0) < people.length)
+            // Nobody has marked these answers yet, so their difficulty is unknown.
+            .filter((q) => !q.needsReview || q.needsReview + q.unanswered < people.length)
             .sort((a, b) => a.correctPercent - b.correctPercent)
             .slice(0, 3)
             .map((q) => q.question),
