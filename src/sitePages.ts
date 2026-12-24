@@ -59,7 +59,7 @@ export function registerSitePages(app: Express, pages: SitePages): void {
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <style>
 body{font:16px/1.6 system-ui,sans-serif;max-width:42rem;margin:3rem auto;padding:0 1rem;color:#1f1f1f;background:#fff}
-code{overflow-wrap:anywhere}a{color:#5b3a9e}li{margin:.4rem 0}
+code{overflow-wrap:anywhere}a{color:#0b3b45}li{margin:.4rem 0}
 </style></head><body>
 <a href="/"><img src="/logo.svg" alt="Forms MCP home" width="64" height="64" style="border-radius:22%"></a>
 ${renderMarkdown(markdown)}

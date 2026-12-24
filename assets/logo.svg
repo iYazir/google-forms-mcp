@@ -1,22 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Form page shaped like a chat bubble">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9B5CF6"/>
-      <stop offset="1" stop-color="#5320B5"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" fill="url(#bg)"/>
-  <path fill="#fff" d="M168 92H300L376 168V346a32 32 0 0 1-32 32H248L183 434a6 6 0 0 1-10-4.500V378H168a32 32 0 0 1-32-32V124a32 32 0 0 1 32-32Z"/>
-  <path fill="#C9B3FB" d="M300 92V136a32 32 0 0 0 32 32H376Z"/>
-  <circle cx="188" cy="192" r="24" fill="#FFB020"/>
-  <path d="M177 193l8 8 15-17" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="none" stroke="#6D35D9" stroke-width="9">
-    <circle cx="188" cy="256" r="19.500"/>
-    <circle cx="188" cy="320" r="19.500"/>
-  </g>
-  <g fill="#6D35D9">
-    <rect x="230" y="182" width="112" height="20" rx="10"/>
-    <rect x="230" y="246" width="112" height="20" rx="10"/>
-    <rect x="230" y="310" width="76" height="20" rx="10"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Forms MCP: a letter F with a tick inside a round chat bubble">
+  <rect width="512" height="512" fill="#0B3B45"/>
+  <path fill="#FFF4E3" d="M256 74a176 176 0 1 1-78 334L98 436a8 8 0 0 1-10-10L117 346A176 176 0 0 1 256 74Z"/>
+  <path d="M198 340V170H336" fill="none" stroke="#0B3B45" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250 268L290 308L364 226" fill="none" stroke="#FF6B4A" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -124,7 +124,7 @@ function consentPage(
 <style>
 body{font:16px/1.5 system-ui,sans-serif;max-width:34rem;margin:3rem auto;padding:0 1rem;color:#1f1f1f;background:#fff}
 code{overflow-wrap:anywhere}button,a.deny{font:inherit;padding:.6rem 1.2rem;border-radius:.4rem}
-button{background:#5b3a9e;color:#fff;border:0;cursor:pointer}a.deny{color:#1f1f1f}
+button{background:#0b3b45;color:#fff;border:0;cursor:pointer}a.deny{color:#1f1f1f}
 </style></head><body>
 <img src="/logo.svg" alt="" width="64" height="64" style="border-radius:22%">
 <h1>Allow access to Google Forms?</h1>
