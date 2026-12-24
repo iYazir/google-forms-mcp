@@ -1,9 +1,11 @@
 import type { CreateFormInput } from "./formsClient.js";
 import type { QuestionInput } from "./questions.js";
+import { TRANSLATIONS } from "./templateLanguages.js";
 
 export const TEMPLATE_NAMES = ["beta_testers", "event_rsvp", "feedback_survey", "intake_form"] as const;
 export type TemplateName = (typeof TEMPLATE_NAMES)[number];
-export type TemplateLanguage = "en" | "ar";
+export const TEMPLATE_LANGUAGES = ["en", "ar", "fr", "es", "de"] as const;
+export type TemplateLanguage = (typeof TEMPLATE_LANGUAGES)[number];
 
 export interface TemplateInput {
   template: TemplateName;
@@ -42,7 +44,7 @@ const scale = (
 });
 
 // responder_input makes Google ask for an email address and check its format.
-const TEMPLATES: Record<TemplateName, Record<TemplateLanguage, (subject: string) => Template>> = {
+const TEMPLATES: Record<TemplateName, Record<"en" | "ar", (subject: string) => Template>> = {
   beta_testers: {
     en: (s) => ({
       title: `Join the ${s} beta`,
@@ -146,9 +148,22 @@ const TEMPLATES: Record<TemplateName, Record<TemplateLanguage, (subject: string)
 /** Keeps a name such as "LensScan (Beta)" in order inside a right-to-left sentence. */
 const isolate = (value: string) => `\u2068${value}\u2069`;
 
+function buildTemplate(name: TemplateName, language: TemplateLanguage, subject: string): Template {
+  if (language === "en" || language === "ar") return TEMPLATES[name][language](subject);
+  // Question types and rules come from the English version, so every language matches it.
+  const base = TEMPLATES[name].en(subject);
+  const { title, description, questions } = TRANSLATIONS[language][name](subject);
+  return {
+    ...base,
+    title,
+    description,
+    questions: base.questions.map((question, i) => ({ ...question, ...questions[i] })),
+  };
+}
+
 export function templateToForm(input: TemplateInput): CreateFormInput {
   const language = input.language ?? "en";
-  const build = TEMPLATES[input.template][language];
+  const build = (subject: string) => buildTemplate(input.template, language, subject);
   const form = build(language === "ar" ? isolate(input.subject) : input.subject);
   return {
     ...form,

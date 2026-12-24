@@ -7,8 +7,10 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 
 const entry = fileURLToPath(new URL("../stdio.js", import.meta.url));
 
-it("serves tools over stdio with nothing else on stdout", async () => {
+it("serves tools over stdio with nothing else on stdout", async (t) => {
   const client = new Client({ name: "test", version: "1" });
+  // Also after a failure: an open server process would keep the test run waiting.
+  t.after(() => client.close());
   await client.connect(
     new StdioClientTransport({
       command: process.execPath,
@@ -17,9 +19,8 @@ it("serves tools over stdio with nothing else on stdout", async () => {
       stderr: "ignore",
     })
   );
-  assert.equal((await client.listTools()).tools.length, 16);
+  assert.equal((await client.listTools()).tools.length, 18);
   assert.match(client.getServerVersion()!.icons![0]!.src, /^data:image\/svg\+xml;base64,/);
-  await client.close();
 });
 
 it("exits with an error when the token is missing", () => {

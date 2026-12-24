@@ -27,11 +27,12 @@ import {
   responsesToCsv,
   setFormPublishSettings,
 } from "./formsClient.js";
+import { analyzeResponses, gradeQuiz } from "./insights.js";
 import { QUESTION_TYPES, RATING_ICONS, VALIDATION_TYPES } from "./questions.js";
 import { buildShareLinks } from "./shareLinks.js";
 import type { LinkShortener } from "./shortLinks.js";
 import { summarizeResponses } from "./summary.js";
-import { TEMPLATE_NAMES, templateToForm } from "./templates.js";
+import { TEMPLATE_LANGUAGES, TEMPLATE_NAMES, templateToForm } from "./templates.js";
 import { verifyFormLink } from "./verifyLink.js";
 import { SERVER_NAME, SERVER_VERSION } from "./version.js";
 
@@ -324,10 +325,14 @@ export function buildGoogleFormsMcpServer(accessToken: string, context: ServerCo
     {
       title: "Create Form from Template",
       description:
-        "Create and publish a ready-made Google Form in English or Arabic. Templates: beta_testers (recruit app testers), event_rsvp (attendance), feedback_survey (satisfaction and suggestions), intake_form (client or service requests). Returns the same links as create_google_form. Use create_google_form when the user lists their own questions.",
+        "Create and publish a ready-made Google Form in English, Arabic, French, Spanish or German. Templates: beta_testers (recruit app testers), event_rsvp (attendance), feedback_survey (satisfaction and suggestions), intake_form (client or service requests). Returns the same links as create_google_form. Use create_google_form when the user lists their own questions or needs another language.",
       inputSchema: {
         template: z.enum(TEMPLATE_NAMES).describe("Which template to use"),
-        language: z.enum(["en", "ar"]).optional().default("en").describe("en for English, ar for Arabic"),
+        language: z
+          .enum(TEMPLATE_LANGUAGES)
+          .optional()
+          .default("en")
+          .describe("en English, ar Arabic, fr French, es Spanish, de German"),
         subject: filled()
           .describe("Name of the app, event, product or organisation, used in the title and text"),
         title: filled().optional().describe("Replaces the template's title"),
@@ -649,6 +654,62 @@ export function buildGoogleFormsMcpServer(accessToken: string, context: ServerCo
           listAllGoogleFormResponses(accessToken, formId),
         ]);
         return toJson({ formId, ...summarizeResponses(form, all, maxTextAnswers) });
+      })
+  );
+
+  server.registerTool(
+    "analyze_responses",
+    {
+      title: "Analyze Responses",
+      description:
+        "Go deeper than summarize_responses: responses per day, the questions people skip most, Net Promoter Score for 0 to 10 scales, and a side-by-side comparison of groups, such as satisfaction by city. Use it for questions such as 'how do new and returning customers differ?' or 'how did this week go?'. Small groups can mislead, so tell the user when a group has few responses.",
+      inputSchema: {
+        formId: formIdSchema,
+        groupBy: filled()
+          .optional()
+          .describe("Exact title of the question whose answers form the groups, best a choice question"),
+        from: filled().optional().describe("First day to include, YYYY-MM-DD"),
+        to: filled().optional().describe("Last day to include, YYYY-MM-DD"),
+        timeZone: filled().optional().default("UTC").describe("Time zone for days, such as Africa/Cairo"),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ formId, ...options }) =>
+      audited("analyze_responses", async () => {
+        const [form, all] = await Promise.all([
+          getGoogleForm(accessToken, formId),
+          listAllGoogleFormResponses(accessToken, formId),
+        ]);
+        return toJson({ formId, ...analyzeResponses(form, all, options) });
+      })
+  );
+
+  server.registerTool(
+    "grade_quiz",
+    {
+      title: "Quiz Results",
+      description:
+        "Get the results of a quiz: each person's score, percentage and pass or fail, the class average, and for each question how many got it right and the usual wrong answers. Uses the points Google awarded. Written answers without an answer key are listed under needsReview, and someone whose result depends on them is undecided. Google allows points to be changed only in its own editor.",
+      inputSchema: {
+        formId: formIdSchema,
+        passPercent: whole(0, 100).optional().default(60).describe("Percentage needed to pass, 0 to 100"),
+        nameQuestion: filled()
+          .optional()
+          .describe("Exact title of the question that asks for the person's name, to show it in the results"),
+        maxPeople: whole(0, 500)
+          .optional()
+          .default(100)
+          .describe("Most people to list, best score first. 0 gives only the totals"),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ formId, ...options }) =>
+      audited("grade_quiz", async () => {
+        const [form, all] = await Promise.all([
+          getGoogleForm(accessToken, formId),
+          listAllGoogleFormResponses(accessToken, formId),
+        ]);
+        return toJson({ formId, ...gradeQuiz(form, all, options) });
       })
   );
 

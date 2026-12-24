@@ -5,7 +5,7 @@ import { createGoogleForm, editGoogleForm } from "../formsClient.js";
 import { buildOwnerStep, buildValidationRule } from "../ownerScript.js";
 import { QuestionInput, ValidationInput, buildQuestionItem } from "../questions.js";
 import { summarizeResponses } from "../summary.js";
-import { TEMPLATE_NAMES, templateToForm } from "../templates.js";
+import { TEMPLATE_LANGUAGES, TEMPLATE_NAMES, templateToForm } from "../templates.js";
 
 function mockApi(form: object = {}) {
   const calls: Array<{ url: string; body: any }> = [];
@@ -295,13 +295,26 @@ describe("summarizeResponses", () => {
 
 describe("templates", () => {
   for (const template of TEMPLATE_NAMES) {
-    it(`builds ${template} in matching English and Arabic versions`, () => {
+    it(`builds ${template} in the same shape in every language`, () => {
       const en = templateToForm({ template, subject: "LensScan" });
       const ar = templateToForm({ template, language: "ar", subject: "LensScan" });
       for (const form of [en, ar]) form.questions.forEach(buildQuestionItem);
       const shape = (form: typeof en) =>
         form.questions.map((q) => [q.type, q.required, q.options?.length, q.scaleLow, q.scaleHigh]);
       assert.deepEqual(shape(ar), shape(en));
+      for (const language of TEMPLATE_LANGUAGES) {
+        const form = templateToForm({ template, language, subject: "LensScan" });
+        form.questions.forEach(buildQuestionItem);
+        assert.deepEqual(shape(form), shape(en), language);
+        assert.equal(form.emailCollection, en.emailCollection);
+        if (language === "en") continue;
+        // Nothing is left in English, except names of systems and numbers.
+        assert.notEqual(form.title, en.title);
+        form.questions.forEach((q, i) => assert.notEqual(q.title, en.questions[i]!.title, language));
+        form.questions.forEach((q, i) => {
+          if (q.type === "scale") assert.notEqual(q.scaleLowLabel, en.questions[i]!.scaleLowLabel);
+        });
+      }
       for (const { title } of ar.questions) assert.match(title, /\p{Script=Arabic}/u);
       // The Latin name is isolated in right-to-left text, but not in the file name.
       assert.ok(ar.title.includes("\u2068LensScan\u2069"));

@@ -517,6 +517,7 @@ describe("/mcp", () => {
     const { access_token } = await signIn(await newClient());
     const { tools } = await rpcResult(await rpc("tools/list", {}, access_token));
     assert.deepEqual(tools.map((t: any) => t.name).sort(), [
+      "analyze_responses",
       "copy_google_form",
       "create_form_from_template",
       "create_google_form",
@@ -525,6 +526,7 @@ describe("/mcp", () => {
       "export_responses_csv",
       "get_google_form",
       "get_share_links",
+      "grade_quiz",
       "list_form_responses",
       "list_my_forms",
       "set_form_publish_settings",

@@ -3,7 +3,7 @@
   "name": "io.github.iYazir/google-forms-mcp",
   "title": "Forms MCP",
   "description": "Create, publish and edit Google Forms, and summarize or export responses, in English and Arabic.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/iYazir/google-forms-mcp/main/assets/logo.png",
@@ -28,7 +28,7 @@
     {
       "registryType": "npm",
       "identifier": "google-forms-mcp-server",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "transport": {
         "type": "stdio"
       },
@@ -62,7 +62,7 @@
         },
         {
           "name": "create_form_from_template",
-          "description": "Create a ready-made form in English or Arabic"
+          "description": "Create a ready-made form in five languages"
         },
         {
           "name": "get_google_form",
@@ -107,6 +107,14 @@
         {
           "name": "summarize_responses",
           "description": "Counts, percentages and written answers"
+        },
+        {
+          "name": "analyze_responses",
+          "description": "Trends, drop-off, Net Promoter Score and group comparison"
+        },
+        {
+          "name": "grade_quiz",
+          "description": "Quiz scores, pass or fail, and the hardest questions"
         },
         {
           "name": "export_responses_csv",

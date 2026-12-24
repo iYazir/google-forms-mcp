@@ -13,7 +13,7 @@ This is an independent project, not affiliated with or endorsed by Google.
 | Tool | What it does |
 | --- | --- |
 | `create_google_form` | Creates a form with your questions and settings, and publishes it by default |
-| `create_form_from_template` | Creates a ready-made form in English or Arabic: `beta_testers`, `event_rsvp`, `feedback_survey` or `intake_form` |
+| `create_form_from_template` | Creates a ready-made form in English, Arabic, French, Spanish or German: `beta_testers`, `event_rsvp`, `feedback_survey` or `intake_form` |
 | `get_google_form` | Reads a form's questions, settings and links |
 | `set_form_publish_settings` | Publishes or unpublishes a form, or opens and closes it to responses |
 | `update_google_form` | Changes the title, description and settings, or adds questions anywhere in the form |
@@ -25,6 +25,8 @@ This is an independent project, not affiliated with or endorsed by Google.
 | `get_share_links` | Gives WhatsApp, Telegram, email and embed links, with answers filled in if you like |
 | `list_form_responses` | Lists individual responses by question title, one page at a time |
 | `summarize_responses` | Gives counts, percentages, averages and written answers for each question |
+| `analyze_responses` | Shows trends by day, the most skipped questions, Net Promoter Score, and how groups of people differ |
+| `grade_quiz` | Gives quiz results: scores, pass or fail, class average, and the questions people got wrong |
 | `shorten_form_link` | Makes a short link to an existing form, with an optional ending of your choice |
 | `verify_form_link` | Checks a form link as a signed-out visitor: opens, title, and whether it accepts responses |
 | `export_responses_csv` | Exports up to 50,000 responses as CSV that opens correctly in Excel, including Arabic |
@@ -34,6 +36,8 @@ This is an independent project, not affiliated with or endorsed by Google.
 **Other items:** sections, text, pictures and YouTube videos. Pictures need a public `https` address.
 
 **Settings:** quiz mode with points, correct answers and feedback, and email collection.
+
+**Languages:** your own forms can be in any language. The ready-made ones come in English, Arabic, French, Spanish and German.
 
 ### Short links
 
@@ -76,6 +80,10 @@ Listing, copying, deleting and sharing work only for forms made with this app. F
 > Is my form link working, and can people still respond? Then make it shorter.
 
 > Summarise the responses to my feedback form. What should we improve first?
+
+> Who passed my quiz, and which question was the hardest?
+
+> Compare satisfaction by city for this month's responses.
 
 > أنشئ نموذجاً بالعربية لتسجيل مختبري تطبيق LensScan وأعطني الرابط.
 
