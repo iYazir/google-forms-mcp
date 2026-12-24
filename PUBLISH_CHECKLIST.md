@@ -9,7 +9,7 @@ Work through the sections in order. Marketplace rules change, so follow the link
   - Home: `https://iyazir.github.io/google-forms-mcp/`
   - Privacy: `https://iyazir.github.io/google-forms-mcp/PRIVACY.html`
   - Terms: `https://iyazir.github.io/google-forms-mcp/TERMS.html`
-- [x] Run `npm login`, then `npm publish --access public`. Lint, build and tests run first. Version 1.2.0 was published on 24 December 2026. For the next one, raise the version first. npm asks for two-factor approval in the browser each time, and shows a `0.0.0-stage` placeholder while it processes a new package.
+- [x] Run `npm login`, then `npm publish --access public`. Lint, build and tests run first. Versions 1.2.0 and 1.3.0 were published on 24 December 2026. For the next one, raise the version first. npm asks for two-factor approval in the browser each time, and shows a `0.0.0-stage` placeholder while it processes a new package.
 
 ## 2. Host the remote server
 
@@ -77,13 +77,14 @@ Upload to YouTube as **Unlisted**. Use English on screen, and forms with made-up
   ```json
   "remotes": [{ "type": "streamable-http", "url": "https://<YOUR-SERVER>/mcp" }]
   ```
-- [x] Published version 1.2.0 on 24 December 2026. For the next version, publish to npm first, then run the **Publish to MCP Registry** workflow in GitHub Actions. It needs no secret or sign-in.
+- [x] Published versions 1.2.0 and 1.3.0 on 24 December 2026. For the next version, publish to npm first, then run the **Publish to MCP Registry** workflow in GitHub Actions. It needs no secret or sign-in.
 
 ### Google Antigravity Marketplace
 
 - [x] Add `.antigravity-plugin/plugin.json` and `mcp_config.json`, following Google's [plugin guide](https://antigravity.google/docs/build-plugins).
 - [x] Run `agy plugin validate --strict .` with the Antigravity command line. It passed on 24 December 2026.
-- [ ] Submit the Marketplace partner intake form linked at the end of that guide.
+- [x] Submitted the Antigravity Plugin Interest Form linked at the end of that guide on 24 December 2026. Google has not replied yet.
+- [ ] Test sign-in and one tool call from Antigravity. Claude Code and Codex both passed with the live server on 24 December 2026.
 
 ### Gemini CLI extension gallery
 
