@@ -26,7 +26,9 @@ The two Forms scopes are treated here as **sensitive**, and `drive.file` as **no
 - [x] **Domain:** on 24 December 2026 Google verified the branding with the free `workers.dev` address, after a Search Console **URL prefix** check with an HTML tag. Keep that tag live: every deploy must set `GOOGLE_SITE_VERIFICATION`. The later data access review may still ask for a [Domain property proved with a DNS record](https://support.google.com/cloud/answer/13804266), which a `workers.dev` address cannot provide. Only then would you need your own domain.
 - [x] **Data Access:** add only the three scopes below, with these justifications.
 - [x] **Old domains:** remove unused entries, such as temporary tunnel addresses, from **Branding > Authorized domains**.
-- [ ] **Audience:** the app is in production and its branding is published. What is left: add the demo video link under **Data Access**, then submit in the **Verification Center**. Google says the review can take up to 10 days.
+- [x] **Audience:** the app is in production and its branding is published.
+- [x] **Submission:** submitted in the **Verification Center** on 24 December 2026 with the demo video. Google shows the data access as under review. It says to expect a first email within 3 to 5 days, and that the review can take up to 4 to 6 weeks.
+- [ ] **During the review:** answer Google's emails promptly. Do not change the publishing status or the user type, because Google warns that this can delay the review.
 
 Before approval, a published app shows Google's "unverified app" warning and accepts [100 users in total](https://support.google.com/cloud/answer/13463817). That count covers the project's whole life and cannot be reset.
 
@@ -54,17 +56,17 @@ Before approval, a published app shows Google's "unverified app" warning and acc
 | How does a user agree? | Our page names the app that is asking and lists the access. Google's consent screen follows. |
 | How does a user stop? | They remove access at `myaccount.google.com/connections`. |
 
-### 60-second demo video
+### Demo video
 
-Upload to YouTube as **Unlisted**. Use English on screen, and forms with made-up data only.
+Upload to YouTube as **Unlisted**. Use English on screen, and forms with made-up data only. The submitted video runs for 2 minutes. It shows real screens step by step, with the page address and client ID written beside them. If Google asks for a new one, record it continuously with the address bar visible.
 
-- [ ] 0:00 Show the home page and say what the app does.
-- [ ] 0:08 Connect the server in an AI app and show our "Allow access to Google Forms?" page.
-- [ ] 0:16 Show Google's consent screen with the app name and all three permissions. Set its language to **English**. The address bar must show the **OAuth client ID**.
-- [ ] 0:28 `forms.body`: ask for a form, then open the published form.
-- [ ] 0:42 `forms.responses.readonly`: ask for a summary of its responses.
-- [ ] 0:50 `drive.file`: copy the form, then move the copy to the trash.
-- [ ] 0:56 Show how to remove access at `myaccount.google.com/connections`.
+- [x] Show the home page and say what the app does.
+- [x] Connect the server in an AI app and show our "Allow access to Google Forms?" page.
+- [x] Show Google's consent screen with the app name and all three permissions. Set its language to **English**. The address bar must show the **OAuth client ID** (the submitted video shows it as text instead).
+- [x] `forms.body`: ask for a form, then open the published form.
+- [x] `forms.responses.readonly`: ask for a summary of its responses.
+- [x] `drive.file`: copy the form, then move the copy to the trash.
+- [ ] Optional: show how to remove access at `myaccount.google.com/connections`. The submitted video does not include this.
 
 ## 4. Free directories
 
