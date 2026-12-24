@@ -22,11 +22,11 @@ Work through the sections in order. Marketplace rules change, so follow the link
 
 The two Forms scopes are treated here as **sensitive**, and `drive.file` as **non-sensitive**. None is restricted. Google's [verification page](https://support.google.com/cloud/answer/13464321) applies the security assessment (CASA) to restricted scopes only. In the console's **Data Access** page, confirm that nothing appears under "restricted" before submitting. Never add `drive` or `drive.readonly`: they are restricted.
 
-- [ ] **Branding:** app name `Forms MCP`, logo `assets/logo-120.png`, support email, and the home, privacy and terms links from step 1. Do not use "Google" in the app name.
-- [ ] **Domain:** verify the home page's domain in [Search Console](https://search.google.com/search-console) with the same Google account. Google [requires a Domain property, proved with a DNS record](https://support.google.com/cloud/answer/13804266), and says not to use a "URL prefix" property. You cannot add DNS records to a `workers.dev` or `github.io` address, so you need a domain whose DNS you control. Then point it at the server, change `PUBLIC_BASE_URL`, and update the redirect URI and every connected app.
-- [ ] **Data Access:** add only the three scopes below, with these justifications.
-- [ ] **Old domains:** remove unused entries, such as temporary tunnel addresses, from **Branding > Authorized domains**.
-- [ ] **Audience:** publish the app to production, verify the branding, then submit it in the **Verification Center**. Google says the review can take up to 10 days.
+- [x] **Branding:** app name `Forms MCP`, logo `assets/logo-120.png`, support email, and the home, privacy and terms links from step 1. Do not use "Google" in the app name. Google rejected an earlier logo that looked like a form page, because it "does not uniquely identify your brand". The current one passed.
+- [x] **Domain:** on 24 December 2026 Google verified the branding with the free `workers.dev` address, after a Search Console **URL prefix** check with an HTML tag. Keep that tag live: every deploy must set `GOOGLE_SITE_VERIFICATION`. The later data access review may still ask for a [Domain property proved with a DNS record](https://support.google.com/cloud/answer/13804266), which a `workers.dev` address cannot provide. Only then would you need your own domain.
+- [x] **Data Access:** add only the three scopes below, with these justifications.
+- [x] **Old domains:** remove unused entries, such as temporary tunnel addresses, from **Branding > Authorized domains**.
+- [ ] **Audience:** the app is in production and its branding is published. What is left: add the demo video link under **Data Access**, then submit in the **Verification Center**. Google says the review can take up to 10 days.
 
 Before approval, a published app shows Google's "unverified app" warning and accepts [100 users in total](https://support.google.com/cloud/answer/13463817). That count covers the project's whole life and cannot be reset.
 
@@ -93,7 +93,7 @@ Smithery joined Arcade. Its accounts, API, command-line tool and hosting [closed
 
 ## 5. Paid marketplaces
 
-Finish Google verification first. Until then, only test users you add by hand can sign in, so paying customers could not use the server.
+Finish Google verification first. Until then, everyone who signs in sees a Google warning, and at most 100 people can ever do so.
 
 ### MCPize
 
