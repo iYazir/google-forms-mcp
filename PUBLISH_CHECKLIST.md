@@ -84,6 +84,22 @@ Upload to YouTube as **Unlisted**. Use English on screen, and forms with made-up
   mcp-publisher publish
   ```
 
+### Google Antigravity Marketplace
+
+- [x] Add `.antigravity-plugin/plugin.json` and `mcp_config.json`, following Google's [plugin guide](https://antigravity.google/docs/build-plugins).
+- [ ] Run `agy plugin validate .` with the Antigravity command line, and fix any error.
+- [ ] Submit the Marketplace partner intake form linked at the end of that guide.
+
+### Gemini CLI extension gallery
+
+- [x] Add `gemini-extension.json`. `gemini extensions validate .` passes.
+- [ ] After Google approves the app, add the `gemini-cli-extension` topic to the repository. Google's crawler then lists it by itself. Waiting avoids using up the 100 early sign-ins.
+
+### mcp.so and PulseMCP
+
+- mcp.so now charges $69 or more for a listing, so it is skipped.
+- PulseMCP has paused submissions. It takes entries from the official registry, so publish there and check back.
+
 ### Glama
 
 - [ ] Glama indexes GitHub and the official registry, so the listing may appear by itself. Otherwise, use **Add Server** at <https://glama.ai/mcp/servers>.

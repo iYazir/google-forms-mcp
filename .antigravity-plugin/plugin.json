@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "forms-mcp",
+  "displayName": "Forms MCP",
+  "version": "1.2.0",
+  "description": "Create, publish, edit and share Google Forms and quizzes, then summarize or export the responses, by describing what you need in English or Arabic.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Create an RSVP form for our team dinner on Thursday and give me the link",
+    "Make a three-question quiz about planets, one point each, with the correct answers",
+    "Summarize the responses to my feedback form and tell me what to improve first"
+  ],
+  "author": { "name": "iYazir", "url": "https://github.com/iYazir" },
+  "homepage": "https://forms-mcp.iyazir.workers.dev/",
+  "repository": "https://github.com/iYazir/google-forms-mcp",
+  "license": "MIT",
+  "keywords": ["forms", "surveys", "quizzes", "feedback", "arabic", "mcp"]
+}

@@ -85,14 +85,52 @@ Listing, copying, deleting and sharing work only for forms made with this app. F
 
 ## Connect
 
-### Remote (Streamable HTTP)
+### Hosted server: sign in with Google
 
-The endpoint is `https://<YOUR-SERVER>/mcp`. In Gemini, Claude, ChatGPT or another app that supports custom remote MCP servers, add that URL and sign in with Google when asked. Command-line examples:
+Free, with nothing to install and no Google Cloud project of your own. The address is:
+
+```text
+https://forms-mcp.iyazir.workers.dev/mcp
+```
+
+> **Early access:** Google is reviewing the app. Until it finishes, you will see a "Google hasn't verified this app" screen, and only 100 people in total can sign in. To avoid both, [run your own server](#run-your-own-server).
+
+**Claude (web and desktop):** open the connector settings, add a custom connector, and paste the address.
+
+**Claude Code**
 
 ```sh
-claude mcp add --transport http google-forms https://<YOUR-SERVER>/mcp
-gemini mcp add --transport http google-forms https://<YOUR-SERVER>/mcp
+claude mcp add --transport http google-forms https://forms-mcp.iyazir.workers.dev/mcp
 ```
+
+**Cursor:** add this to `~/.cursor/mcp.json`
+
+```json
+{ "mcpServers": { "google-forms": { "url": "https://forms-mcp.iyazir.workers.dev/mcp" } } }
+```
+
+**Gemini app:** where custom apps are available, add one with the address above.
+
+**Gemini CLI**
+
+```sh
+gemini extensions install https://github.com/iYazir/google-forms-mcp
+```
+
+**Google Antigravity:** add this to `~/.gemini/config/mcp_config.json`
+
+```json
+{ "mcpServers": { "google-forms": { "serverUrl": "https://forms-mcp.iyazir.workers.dev/mcp" } } }
+```
+
+**Codex**
+
+```sh
+codex mcp add google-forms --url https://forms-mcp.iyazir.workers.dev/mcp
+codex mcp login google-forms
+```
+
+Any other app that supports remote MCP servers (Streamable HTTP with OAuth) can use the same address. See the [privacy policy](docs/PRIVACY.md) for what is stored.
 
 ### Local (stdio)
 

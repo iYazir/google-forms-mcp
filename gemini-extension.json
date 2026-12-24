@@ -1,0 +1,11 @@
+{
+  "name": "google-forms-mcp",
+  "version": "1.2.0",
+  "description": "Create, publish, edit and share Google Forms, and summarize or export their responses, in English and Arabic.",
+  "mcpServers": {
+    "google-forms": {
+      "url": "https://forms-mcp.iyazir.workers.dev/mcp",
+      "type": "http"
+    }
+  }
+}
