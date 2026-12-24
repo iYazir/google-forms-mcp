@@ -2,7 +2,7 @@
 
 Last updated: 24 December 2026
 
-These terms cover the hosted google-forms-mcp service. The source code is licensed separately under the [MIT License](https://github.com/iYazir/google-forms-mcp/blob/main/LICENSE).
+These terms cover the hosted Forms MCP service. The source code is licensed separately under the [MIT License](https://github.com/iYazir/google-forms-mcp/blob/main/LICENSE).
 
 1. **Use.** You may use the service with Google accounts and forms you are authorised to manage. You must follow the law and Google's terms, and must not use the service for phishing, spam, collecting data deceptively, or disrupting the service.
 2. **Your content.** Your forms and responses remain yours. You are responsible for them, and for telling respondents how you use their data.

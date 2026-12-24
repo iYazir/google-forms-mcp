@@ -109,7 +109,12 @@ function clientRedirect(
   return url.toString();
 }
 
-function consentPage(clientName: string, consentId: string, request: AuthRequest): string {
+function consentPage(
+  clientName: string,
+  consentId: string,
+  request: AuthRequest,
+  hasPrivacyPage: boolean
+): string {
   const denyUrl = clientRedirect(request, { error: "access_denied" });
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -123,11 +128,11 @@ button{background:#5b3a9e;color:#fff;border:0;cursor:pointer}a.deny{color:#1f1f1
 </style></head><body>
 <img src="/logo.svg" alt="" width="64" height="64" style="border-radius:22%">
 <h1>Allow access to Google Forms?</h1>
-<p>An app calling itself <strong>${escapeHtml(clientName)}</strong> wants to use your Google Forms through google-forms-mcp. This name is not verified.</p>
+<p>An app calling itself <strong>${escapeHtml(clientName)}</strong> wants to use your Google Forms through Forms MCP. This name is not verified.</p>
 <p>It will be able to:</p>
 <ul><li>See, create, edit, publish and delete all your Google Forms</li><li>Read all responses to your Google Forms</li><li>List, copy, share and move to trash the forms made with this app, and no other Google Drive files</li></ul>
 <p>Access will be sent to:<br><code>${escapeHtml(request.redirectUri)}</code></p>
-<p>Continue only if you just started connecting this app yourself.</p>
+<p>Continue only if you just started connecting this app yourself.${hasPrivacyPage ? ' See our <a href="/privacy">Privacy Policy</a>.' : ""}</p>
 <form method="post" action="/oauth/consent">
 <input type="hidden" name="consent_id" value="${escapeHtml(consentId)}">
 <button type="submit">Continue to Google</button>
@@ -135,7 +140,7 @@ button{background:#5b3a9e;color:#fff;border:0;cursor:pointer}a.deny{color:#1f1f1
 </form></body></html>`;
 }
 
-export function registerOAuthRoutes(app: Express, config: OAuthConfig) {
+export function registerOAuthRoutes(app: Express, config: OAuthConfig, hasPrivacyPage = false) {
   const { publicBaseUrl, tokenStore } = config;
   const resource = `${publicBaseUrl}/mcp`;
   const callbackUrl = `${publicBaseUrl}/oauth/callback`;
@@ -363,7 +368,7 @@ export function registerOAuthRoutes(app: Express, config: OAuthConfig) {
           "Referrer-Policy": "no-referrer",
         })
         .type("html")
-        .send(consentPage(client.clientName, consentId, request));
+        .send(consentPage(client.clientName, consentId, request, hasPrivacyPage));
     })
   );
 

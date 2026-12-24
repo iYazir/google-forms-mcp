@@ -46,7 +46,12 @@ describe("site pages", () => {
     assert.match(home.body, /href="\/privacy"/);
     assert.match(home.body, /href="\/terms"/);
     assert.match(home.body, /content="a&#34;b"/);
+    assert.match(home.body, /Why it asks for Google permissions/);
+    // Google's review looks for these statements and for the app's own name.
     assert.match(privacy.body, /Limited Use/);
+    assert.match(privacy.body, /covers the hosted Forms MCP service/);
+    assert.match(privacy.body, /never uses data from Google Workspace APIs.*to develop, improve or train/);
+    assert.match(privacy.body, /How data is protected/);
     assert.match(privacy.body, /href="https:\/\/myaccount.google.com\/connections"/);
     assert.match(terms.body, /<ol><li><strong>Use\./);
   });

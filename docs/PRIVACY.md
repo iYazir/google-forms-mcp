@@ -2,7 +2,7 @@
 
 Last updated: 24 December 2026
 
-This policy covers the hosted google-forms-mcp service. If you run your own copy, you are responsible for its data.
+This policy covers the hosted Forms MCP service, whose source code is published as google-forms-mcp. If you run your own copy, you are responsible for its data.
 
 ## What the service accesses
 
@@ -23,20 +23,24 @@ It cannot see any other files in your Google Drive, and never asks for Gmail or 
 
 Expired records stop working immediately and are then deleted by an automatic database process.
 
+## How data is protected
+
+All connections use HTTPS. Google tokens are encrypted before they are stored, and the encryption key is kept apart from the database. AI apps never receive your Google tokens: each app gets its own separate key, which works only with this service.
+
 ## Sharing
 
-Data is not sold, used for advertising, or used to train AI models. It is shared only with Google, which provides the Forms and Drive APIs, with the AI app you connected, and with the hosting provider that runs the service. If the operator turns on an outside link shortener (is.gd or TinyURL), new forms' public links are also sent to it.
+Data is not sold, used for advertising, or used to train AI models. It is shared only with Google, which provides the Forms and Drive APIs, with the AI app you connected, and with Cloudflare, the hosting provider that runs the service. If the operator turns on an outside link shortener (is.gd or TinyURL), new forms' public links are also sent to it.
 
 ## Google API Services: Limited Use
 
-google-forms-mcp's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+Forms MCP's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
 In practice, for data received from Google APIs, the service:
 
 - uses it only to provide the Google Forms features you ask for;
 - transfers it only to provide those features to you, to keep the service secure, or to comply with the law;
 - never uses or transfers it for advertising, credit decisions, or sale to data brokers;
-- never uses it to develop or train general AI or machine learning models;
+- never uses data from Google Workspace APIs, including Google Forms and Google Drive, to develop, improve or train generalised or non-personalised AI or machine learning models;
 - does not let people read it, unless you agree for specific data, it is needed for security, or the law requires it.
 
 ## Your choices

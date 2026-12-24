@@ -23,9 +23,12 @@ Work through the sections in order. Marketplace rules change, so follow the link
 The two Forms scopes are treated here as **sensitive**, and `drive.file` as **non-sensitive**. None is restricted. Google's [verification page](https://support.google.com/cloud/answer/13464321) applies the security assessment (CASA) to restricted scopes only. In the console's **Data Access** page, confirm that nothing appears under "restricted" before submitting. Never add `drive` or `drive.readonly`: they are restricted.
 
 - [ ] **Branding:** app name `Forms MCP`, logo `assets/logo-120.png`, support email, and the home, privacy and terms links from step 1. Do not use "Google" in the app name.
-- [ ] **Domain:** verify the home page's domain in [Search Console](https://search.google.com/search-console) with the same Google account. Google asks for a domain you own. The hosted server shows the same pages at `/`, `/privacy` and `/terms`, and `GOOGLE_SITE_VERIFICATION` adds the token. Whether Google accepts a `workers.dev` or `github.io` address is unconfirmed; if it does not, you need your own domain.
+- [ ] **Domain:** verify the home page's domain in [Search Console](https://search.google.com/search-console) with the same Google account. Google [requires a Domain property, proved with a DNS record](https://support.google.com/cloud/answer/13804266), and says not to use a "URL prefix" property. You cannot add DNS records to a `workers.dev` or `github.io` address, so you need a domain whose DNS you control. Then point it at the server, change `PUBLIC_BASE_URL`, and update the redirect URI and every connected app.
 - [ ] **Data Access:** add only the three scopes below, with these justifications.
-- [ ] **Audience:** publish the app to production, then submit it in the **Verification Center**. Google says the review can take up to 10 days.
+- [ ] **Old domains:** remove unused entries, such as temporary tunnel addresses, from **Branding > Authorized domains**.
+- [ ] **Audience:** publish the app to production, verify the branding, then submit it in the **Verification Center**. Google says the review can take up to 10 days.
+
+Before approval, a published app shows Google's "unverified app" warning and accepts [100 users in total](https://support.google.com/cloud/answer/13463817). That count covers the project's whole life and cannot be reset.
 
 ### Scope justifications
 
@@ -41,13 +44,23 @@ The two Forms scopes are treated here as **sensitive**, and `drive.file` as **no
 
 > Users ask the app to list, copy, share and delete the forms they made with it. The Forms API has no methods for this, so the Drive API is needed. drive.file is the narrowest scope that works: it reaches only files made with our app. Deleting moves a form to the trash and never erases it.
 
+### Answers for likely review questions
+
+| Question | Answer |
+| --- | --- |
+| What is stored? | Encrypted Google tokens, connected app registrations and short links. Not form content or responses. |
+| Who receives Google data? | The user, through the AI app they connected. Cloudflare hosts the service. |
+| Is data used to train AI? | Not by Forms MCP. The privacy policy says so. The connected AI app follows its own policy, and the user chooses that app. |
+| How does a user agree? | Our page names the app that is asking and lists the access. Google's consent screen follows. |
+| How does a user stop? | They remove access at `myaccount.google.com/connections`. |
+
 ### 60-second demo video
 
 Upload to YouTube as **Unlisted**. Use English on screen, and forms with made-up data only.
 
 - [ ] 0:00 Show the home page and say what the app does.
 - [ ] 0:08 Connect the server in an AI app and show our "Allow access to Google Forms?" page.
-- [ ] 0:16 Show Google's consent screen with the app name and all three permissions. The address bar must show the **OAuth client ID**.
+- [ ] 0:16 Show Google's consent screen with the app name and all three permissions. Set its language to **English**. The address bar must show the **OAuth client ID**.
 - [ ] 0:28 `forms.body`: ask for a form, then open the published form.
 - [ ] 0:42 `forms.responses.readonly`: ask for a summary of its responses.
 - [ ] 0:50 `drive.file`: copy the form, then move the copy to the trash.

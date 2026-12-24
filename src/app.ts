@@ -74,7 +74,7 @@ export function createApp(config: AppConfig) {
     express.json({ limit: "32kb" }),
     express.urlencoded({ extended: false, limit: "32kb" })
   );
-  registerOAuthRoutes(app, config);
+  registerOAuthRoutes(app, config, Boolean(config.sitePages));
   registerLogoRoutes(app);
   if (config.sitePages) registerSitePages(app, config.sitePages);
 
