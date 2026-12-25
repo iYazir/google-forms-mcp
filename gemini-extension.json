@@ -1,6 +1,6 @@
 {
   "name": "google-forms-mcp",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Create, publish, edit and share Google Forms, and summarize or export their responses, in English and Arabic.",
   "mcpServers": {
     "google-forms": {
